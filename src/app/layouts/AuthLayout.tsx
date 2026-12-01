@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { gsap } from "gsap";
 import { AuthLeftBanner } from "../../features/auth/component/AuthLeftBanner";

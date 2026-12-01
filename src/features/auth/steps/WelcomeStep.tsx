@@ -261,7 +261,6 @@ export function WelcomeStep({ onGetStarted, onLogin }: Props) {
     );
   };
 
-  const openLegal = (tab: LegalTab) => setLegal({ open: true, tab });
   const closeLegal = () => setLegal((s) => ({ ...s, open: false }));
   const acceptLegal = () => {
     closeLegal();
@@ -357,8 +356,9 @@ export function WelcomeStep({ onGetStarted, onLogin }: Props) {
       <LegalModal
         open={legal.open}
         tab={legal.tab}
-        onClose={closeLegal}
-        onAccept={acceptLegal}
+        onClose={() => setLegal((s) => ({ ...s, open: false }))}
+        onTabChange={(tab) => setLegal((s) => ({ ...s, tab }))}
+        onAccept={() => setLegal((s) => ({ ...s, open: false }))}
       />
       <Toaster />
     </div>

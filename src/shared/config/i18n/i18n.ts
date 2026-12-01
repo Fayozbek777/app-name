@@ -1,8 +1,8 @@
 import i18n from "i18next";
 import { initReactI18next } from "react-i18next";
-import enAuth from "./eng/auth.js";
-import ruAuth from "./ru/auth.js";
-import uzAuth from "./uz/auth.js";
+import enAuth from "./eng/auth";
+import ruAuth from "./ru/auth";
+import uzAuth from "./uz/auth";
 
 i18n.use(initReactI18next).init({
   resources: {
