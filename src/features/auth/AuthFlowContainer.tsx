@@ -1,0 +1,197 @@
+import { useState, useCallback, useRef, useLayoutEffect } from "react";
+import { gsap } from "gsap";
+import { WelcomeStep } from "./steps/WelcomeStep";
+import { ChooseRoleStep } from "./steps/ChooseRoleStep";
+import { StudentRegisterStep } from "./steps/StudentRegisterStep";
+import { TeacherRegisterStep } from "./steps/TeacherRegisterStep";
+import { VerifyInviteStep } from "./steps/VerifyInviteStep";
+import { LoginStep } from "./steps/LoginStep";
+import { ForgotPasswordStep } from "./steps/ForgotPasswordStep";
+import { VerifyCodeStep } from "./steps/VerifyCodeStep";
+import { SetNewPasswordStep } from "./steps/SetNewPasswordStep";
+import { PasswordUpdatedStep } from "./steps/PasswordUpdatedStep";
+import { WorkspaceLoadingStep } from "./steps/WorkspaceLoadingStep";
+
+export type AuthStep =
+  | "welcome"
+  | "choose-role"
+  | "register-student"
+  | "register-teacher"
+  | "verify-invite"
+  | "login"
+  | "forgot-password"
+  | "verify-code"
+  | "set-new-password"
+  | "password-updated"
+  | "workspace-loading";
+
+// Определяем порядок шагов, чтобы понимать, куда мы двигаемся (вперед или назад)
+const STEP_ORDER: AuthStep[] = [
+  "welcome",
+  "choose-role",
+  "register-student",
+  "register-teacher",
+  "verify-invite",
+  "login",
+  "forgot-password",
+  "verify-code",
+  "set-new-password",
+  "password-updated",
+  "workspace-loading",
+];
+
+export function AuthFlowContainer() {
+  const [step, setStep] = useState<AuthStep>("welcome");
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  // Храним предыдущий шаг и направление анимации
+  const prevStepRef = useRef<AuthStep>("welcome");
+  const directionRef = useRef<1 | -1>(1);
+
+  const go = useCallback(
+    (next: AuthStep) => {
+      const currentIndex = STEP_ORDER.indexOf(step);
+      const nextIndex = STEP_ORDER.indexOf(next);
+
+      // Определяем направление слайда
+      directionRef.current = nextIndex > currentIndex ? 1 : -1;
+      prevStepRef.current = step;
+
+      setStep(next);
+    },
+    [step],
+  );
+
+  // Анимация перехода между шагами через GSAP
+  useLayoutEffect(() => {
+    if (!containerRef.current || step === prevStepRef.current) return;
+
+    const root = containerRef.current;
+    const mm = gsap.matchMedia();
+    const dir = directionRef.current;
+
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
+      // Сбрасываем скролл контейнера наверх при смене шага
+      root.scrollTo({ top: 0 });
+
+      const ctx = gsap.context(() => {
+        gsap.fromTo(
+          root,
+          { x: dir * 24, opacity: 0 },
+          {
+            x: 0,
+            opacity: 1,
+            duration: 0.35,
+            ease: "power2.out",
+            onStart: () => {
+              root.style.willChange = "transform, opacity";
+            },
+            onComplete: () => {
+              root.style.willChange = "auto";
+            },
+          },
+        );
+      }, root);
+
+      return () => ctx.revert();
+    });
+
+    mm.add("(prefers-reduced-motion: reduce)", () => {
+      root.scrollTo({ top: 0 });
+      gsap.set(root, { clearProps: "all", opacity: 1, x: 0 });
+    });
+
+    return () => mm.revert();
+  }, [step]);
+
+  const renderStep = () => {
+    switch (step) {
+      case "welcome":
+        return (
+          <WelcomeStep
+            onGetStarted={() => go("choose-role")}
+            onLogin={() => go("login")}
+          />
+        );
+
+      case "choose-role":
+        return (
+          <ChooseRoleStep
+            onSelectStudent={() => go("register-student")}
+            onSelectTeacher={() => go("register-teacher")}
+            onSelectAdmin={() => go("verify-invite")}
+            onLogin={() => go("login")}
+          />
+        );
+
+      case "register-student":
+        return (
+          <StudentRegisterStep
+            onSuccess={() => go("workspace-loading")}
+            onLogin={() => go("login")}
+            onBack={() => go("choose-role")}
+          />
+        );
+
+      case "register-teacher":
+        return (
+          <TeacherRegisterStep
+            onSuccess={() => go("verify-invite")}
+            onLogin={() => go("login")}
+            onBack={() => go("choose-role")}
+          />
+        );
+
+      case "verify-invite":
+        return (
+          <VerifyInviteStep
+            onSuccess={() => go("workspace-loading")}
+            onBack={() => go("choose-role")}
+          />
+        );
+
+      case "login":
+        return (
+          <LoginStep
+            onSuccess={() => go("workspace-loading")}
+            onForgotPassword={() => go("forgot-password")}
+            onCreateAccount={() => go("choose-role")}
+          />
+        );
+
+      case "forgot-password":
+        return (
+          <ForgotPasswordStep
+            onSendCode={() => go("verify-code")}
+            onBackToLogin={() => go("login")}
+          />
+        );
+
+      case "verify-code":
+        return (
+          <VerifyCodeStep
+            onVerify={() => go("set-new-password")}
+            onBackToLogin={() => go("login")}
+          />
+        );
+
+      case "set-new-password":
+        return <SetNewPasswordStep onUpdate={() => go("password-updated")} />;
+
+      case "password-updated":
+        return <PasswordUpdatedStep onBackToLogin={() => go("login")} />;
+
+      case "workspace-loading":
+        return <WorkspaceLoadingStep />;
+
+      default:
+        return null;
+    }
+  };
+
+  return (
+    <div ref={containerRef} className="w-full h-full flex flex-col">
+      {renderStep()}
+    </div>
+  );
+}
