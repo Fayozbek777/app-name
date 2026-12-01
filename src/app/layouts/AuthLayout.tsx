@@ -61,14 +61,14 @@ export function AuthLayout({ children }: AuthLayoutProps) {
       <div data-pdp-video aria-hidden>
         <video
           ref={videoRef}
-          src="../../../public/PDP Academy yangi bosqichda.mp4"
+          src="../../../public/pdp-video.mp4"
           autoPlay
           muted
           loop
           playsInline
         />
         <video
-          src="../../../public/PDP Academy yangi bosqichda.mp4"
+          src="../../../public/pdp-video.mp4"
           autoPlay
           muted
           loop
