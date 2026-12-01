@@ -58,22 +58,31 @@ export function AuthLayout({ children }: AuthLayoutProps) {
   return (
     <div className="relative flex min-h-dvh w-full flex-col overflow-hidden bg-[var(--background)] lg:flex-row">
       {/* 1. Фоновое видео — видимое (z-0) */}
-      <div data-pdp-video aria-hidden>
+      <div data-pdp-video aria-hidden className="pdp-video-bg">
+        {/* Основное видео */}
         <video
           ref={videoRef}
-          src="../../../public/pdp-video.mp4"
+          className="pdp-video-main"
+          src="/pdp-video.mp4"
           autoPlay
           muted
           loop
           playsInline
+          preload="auto"
         />
+
+        {/* Второй слой для blur-эффекта (если он реально нужен) */}
         <video
-          src="../../../public/pdp-video.mp4"
+          className="pdp-video-blur"
+          src="/pdp-video.mp4"
           autoPlay
           muted
           loop
           playsInline
+          preload="auto"
         />
+
+        {/* Затемнение */}
         <div className="pdp-video-scrim" />
       </div>
 
