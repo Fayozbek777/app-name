@@ -25,8 +25,65 @@ export default {
   },
   portal: "Portal",
   footerCopyright: "© {{year}} PDP Education Ecosystem",
-
-  // ── LoginStep ──
+  legal: {
+    close: "Yopish",
+    closeCta: "Yopish",
+    accept: "Shartlarni qabul qilaman",
+    tabs: {
+      terms: "Shartlar",
+      privacy: "Maxfiylik",
+    },
+    terms: {
+      title: "Foydalanish shartlari",
+      sections: {
+        general: {
+          h: "Umumiy qoidalar",
+          p: "PDP Ecosystem platformasi o'quv materiallari, dars jadvali, progress tizimi va jamoaviy loyihalarga kirish imkonini beradi. Ro'yxatdan o'tish orqali siz ushbu shartlar bilan tanishganingizni va ularni qabul qilganingizni tasdiqlaysiz.",
+        },
+        account: {
+          h: "Akkaunt",
+          p: "Siz ro'yxatdan o'tishda kiritilgan ma'lumotlarning to'g'riligi va akkauntingizga kirish xavfsizligi uchun javobgarsiz. Parolni uchinchi shaxslarga bermang.",
+        },
+        rules: {
+          h: "Foydalanish qoidalari",
+          p: "Platforma ishini buzish, kirish cheklovlarini chetlab o'tish, boshqalarning huquqlarini yoki qonunchilikni buzuvchi materiallarni joylashtirish taqiqlanadi.",
+        },
+        materials: {
+          h: "O'quv materiallari",
+          p: "Kurs materiallari mualliflik huquqi bilan himoyalangan va shaxsiy o'rganish uchun mo'ljallangan. Huquq egasining roziligisiz nusxalash va tarqatishga yo'l qo'yilmaydi.",
+        },
+        changes: {
+          h: "Shartlarga o'zgartirishlar",
+          p: "Shartlar yangilanishi mumkin. Muhim o'zgarishlar haqida shaxsiy kabinetda xabar beramiz.",
+        },
+      },
+    },
+    privacy: {
+      title: "Maxfiylik siyosati",
+      sections: {
+        collect: {
+          h: "Qanday ma'lumotlarni yig'amiz",
+          p: "Ism, aloqa ma'lumotlari, o'quv jarayoni haqidagi ma'lumotlar (dars jadvali, progress, ballar) va platformadan foydalanish bo'yicha texnik ma'lumotlar.",
+        },
+        why: {
+          h: "Bu ma'lumotlar nima uchun kerak",
+          p: "Platformaga kirishni ta'minlash, ta'limni shaxsiylashtirish, bildirishnomalar yuborish va xizmatni yaxshilash uchun.",
+        },
+        thirdParties: {
+          h: "Uchinchi shaxslarga uzatish",
+          p: "Biz shaxsiy ma'lumotlarni sotmaymiz. Uzatish faqat platforma ishi uchun zarur bo'lgan xizmat hamkorlariga va qonun talabiga binoan amalga oshirilishi mumkin.",
+        },
+        storage: {
+          h: "Saqlash va himoya",
+          p: "Ma'lumotlar o'qish muddati davomida va undan keyingi oqilona davr mobaynida saqlanadi. Biz tashkiliy va texnik himoya choralarini qo'llaymiz.",
+        },
+        rights: {
+          h: "Sizning huquqlaringiz",
+          p: "Shaxsiy kabinetdagi qo'llab-quvvatlash orqali o'z ma'lumotlaringizga kirish, ularni tuzatish yoki o'chirishni so'rashingiz mumkin.",
+        },
+      },
+    },
+  }, // ── LoginStep ──
   loginTitle: "Xush kelibsiz",
   loginSubtitle: "O'qishni davom ettirish uchun hisobingizga kiring",
   emailPlaceholder: "Email manzil",
@@ -161,7 +218,7 @@ export default {
 
   // ── WelcomeStep ──
   welcome: {
-    title1: "PDP",
+    title1: "Xush kelib siz",
     title2: "Ecosystem",
     subtitle: "O'qish, o'sish va natijaga erishish uchun yagona raqamli muhit.",
     features: {
@@ -193,7 +250,6 @@ export default {
 
   // ── AuthLeftBanner ──
   banner: {
-    platformOnline: "Platforma onlayn",
     segments: {
       academy: {
         label: "Akademiya",

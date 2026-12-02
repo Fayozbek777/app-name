@@ -279,21 +279,29 @@ export function WelcomeStep({ onGetStarted, onLogin }: Props) {
             role="img"
             className="flex h-9 w-9 items-center justify-center rounded-[10px] border border-white/[0.08] bg-[var(--primary)] text-[12px] font-semibold tracking-[0.08em] text-white shadow-[0_1px_0_rgba(255,255,255,0.12)_inset,0_8px_22px_-14px_rgba(0,0,0,0.6)]"
           >
-            PDP
+            <div className="flex h-12 w-12 items-center justify-center overflow-hidden rounded-[12px] border border-white/[0.08] bg-[var(--primary)] shadow-[0_1px_0_rgba(255,255,255,0.12)_inset,0_10px_30px_-14px_rgba(0,0,0,0.6)] transition-colors duration-300 group-hover:bg-[var(--primary-hover)]">
+              <img
+                src="../../../../public/photo_2026-12-02_11-03-33.jpg"
+                alt="PDP"
+                className="h-full w-full object-cover"
+              />
+            </div>
           </div>
-          <span className="font-heading text-[15px] font-medium tracking-tight">
+          <span className="font-heading text-white text-[15px] font-medium tracking-tight">
             {t("welcome.title2")}
           </span>
         </div>
       </div>
 
-      <div className="w-item space-y-2">
-        <h1 className="font-heading text-[26px] font-semibold leading-[1.08] tracking-[-0.02em] text-[var(--foreground)] sm:text-[30px]">
-          <span className="inline-block overflow-hidden pb-[0.08em]">
-            <span className="w-word inline-block">{t("welcome.title1")}</span>
+      <div className="w-item space-y-3 sm:space-y-4">
+        <h1 className="font-heading text-[28px] font-semibold leading-[1.1] tracking-[-0.02em] text-[var(--foreground)] sm:text-[34px] lg:text-[40px] xl:text-[44px]">
+          <span className="inline-block overflow-hidden pb-[0.1em]">
+            <span className="w-word inline-block text-white ">
+              {t("welcome.title1")}
+            </span>
           </span>
         </h1>
-        <p className="max-w-[26rem] text-[13px] leading-relaxed text-[var(--muted-foreground)]">
+        <p className="max-w-[28rem] text-white text-[14px] font-medium leading-relaxed tracking-[0.01em] text-[#111827] dark:text-[#f4f6f8] sm:max-w-[30rem] sm:text-[15px] lg:max-w-[34rem] lg:text-[17px] lg:leading-[1.7] xl:text-[18px]">
           {t("welcome.subtitle")}
         </p>
       </div>
@@ -340,12 +348,12 @@ export function WelcomeStep({ onGetStarted, onLogin }: Props) {
           />
         </button>
 
-        <p className="text-center text-[13px] text-[var(--muted-foreground)]">
+        <p className="text-center  text-white text-[16px] text-[var(--muted-foreground)]">
           {t("welcome.haveAccount")}{" "}
           <button
             type="button"
             onClick={onLogin}
-            className="pdp-focus inline-flex items-center gap-1.5 rounded font-medium text-[var(--foreground)] underline-offset-4 transition-colors hover:text-[var(--primary)] hover:underline focus-visible:underline"
+            className="pdp-focus inline-flex items-center gap-1.5 rounded font-medium text-[#00b533] underline-offset-4 transition-colors hover:text-[var(--primary-hover)] hover:underline focus-visible:underline"
           >
             <LogIn className="h-3.5 w-3.5" aria-hidden="true" />
             {t("welcome.login")}

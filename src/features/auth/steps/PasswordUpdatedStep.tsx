@@ -227,7 +227,7 @@ export function PasswordUpdatedStep({ onBackToLogin }: Props) {
         <div className="relative inline-block">
           <h1
             data-shared="title"
-            className="success-title font-heading text-2xl font-bold tracking-tight text-[var(--foreground)] sm:text-[1.75rem]"
+            className="success-title text-white font-heading text-2xl font-bold tracking-tight text-[var(--foreground)] sm:text-[1.75rem]"
           >
             {t("passUpdatedTitle")}
           </h1>
@@ -246,7 +246,7 @@ export function PasswordUpdatedStep({ onBackToLogin }: Props) {
             />
           </svg>
         </div>
-        <p className="mx-auto max-w-xs text-sm text-[var(--muted-foreground)]">
+        <p className="text-white mx-auto max-w-xs text-sm text-[var(--muted-foreground)]">
           {t("passUpdatedSubtitle")}
         </p>
       </div>

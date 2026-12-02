@@ -217,7 +217,7 @@ export function SetNewPasswordStep({ onUpdate }: Props) {
         <div className="relative inline-block">
           <h1
             data-shared="title"
-            className="np-title font-heading text-2xl font-bold leading-tight tracking-tight text-[var(--foreground)]"
+            className="np-title text-white font-heading text-2xl font-bold leading-tight tracking-tight text-[var(--foreground)]"
           >
             {t("newPassTitle")}
           </h1>
@@ -236,7 +236,7 @@ export function SetNewPasswordStep({ onUpdate }: Props) {
             />
           </svg>
         </div>
-        <p className="mt-1.5 text-sm text-[var(--muted-foreground)]">
+        <p className="mt-1.5 text-white  text-sm text-[var(--muted-foreground)]">
           {t("newPassSubtitle")}
         </p>
       </div>
@@ -295,7 +295,7 @@ export function SetNewPasswordStep({ onUpdate }: Props) {
             />
           ))}
           {newPass.length > 0 && (
-            <span className="ml-2 text-[11px] text-[var(--muted-foreground)]">
+            <span className="ml-2 text-white text-[15px] text-[var(--muted-foreground)]">
               {strengthLabel}
             </span>
           )}
@@ -348,7 +348,7 @@ export function SetNewPasswordStep({ onUpdate }: Props) {
         >
           {confirmPass.length > 0 &&
             (passwordsMatch ? (
-              <span className="inline-flex items-center gap-1 text-[var(--primary)]">
+              <span className="inline-flex text-white text-[14px] items-center gap-1 text-[var(--primary)]">
                 <Check className="h-3.5 w-3.5" aria-hidden="true" />
                 {t("passwordsMatch")}
               </span>
@@ -402,7 +402,7 @@ export function SetNewPasswordStep({ onUpdate }: Props) {
         </button>
       </div>
 
-      <p className="np-item text-center text-xs text-[var(--muted-foreground)]">
+      <p className="np-item  text-[white] text-center text-[15px] text-[var(--muted-foreground)]">
         {t("newPassSessionsNote")}
       </p>
     </form>

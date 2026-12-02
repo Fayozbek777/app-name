@@ -24,6 +24,22 @@ const getInitialTheme = (): Theme => {
     : "light";
 };
 
+/* ---------- Мягкое раскрытие ---------- */
+
+const DURATION = 1100;
+const STEPS = 72;
+const FEATHER_BASE = 28; // минимальная мягкость края, px
+const FEATHER_RATIO = 0.24; // край растёт вместе с радиусом
+
+const easeInOutCubic = (t: number) =>
+  t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2;
+
+const softCircle = (x: number, y: number, r: number) => {
+  const f = r === 0 ? 0 : FEATHER_BASE + r * FEATHER_RATIO;
+  const solid = Math.max(0, r - f);
+  return `radial-gradient(circle ${Math.max(r, 0.1).toFixed(1)}px at ${x}px ${y}px, #000 ${solid.toFixed(1)}px, transparent ${r.toFixed(1)}px)`;
+};
+
 export const useThemeStore = create<ThemeState>((set, get) => ({
   theme: "light",
 
@@ -38,58 +54,58 @@ export const useThemeStore = create<ThemeState>((set, get) => ({
   },
 
   toggleTheme: (origin) => {
-    const current = get().theme;
-    const next = current === "dark" ? "light" : "dark";
-
+    const next = get().theme === "dark" ? "light" : "dark";
     const apply = () => get().setTheme(next);
     const doc = document as ViewTransitionDoc;
 
-    const prefersReducedMotion = window.matchMedia(
+    const reduced = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
     ).matches;
-    if (!doc.startViewTransition || prefersReducedMotion || !origin) {
+    if (!doc.startViewTransition || reduced || !origin) {
       apply();
       return;
     }
 
-    // Радиус должен покрыть весь экран
-    const endRadius = Math.hypot(
+    // Радиус, при котором непрозрачная часть маски покрывает самый дальний угол
+    const reach = Math.hypot(
       Math.max(origin.x, window.innerWidth - origin.x),
       Math.max(origin.y, window.innerHeight - origin.y),
     );
+    const Rmax = ((reach + FEATHER_BASE) / (1 - FEATHER_RATIO)) * 1.02;
 
-    // Запускаем переход
     const transition = doc.startViewTransition(apply);
 
-    transition.ready.then(() => {
-      // 1. Анимируем новый слой (Темная тема накрывает Светлую)
-      document.documentElement.animate(
-        {
-          clipPath: [
-            `circle(0px at ${origin.x}px ${origin.y}px)`,
-            `circle(${endRadius}px at ${origin.x}px ${origin.y}px)`,
-          ],
-        },
-        {
-          duration: 850, // Увеличили для плавности
-          easing: "cubic-bezier(0.83, 0, 0.17, 1)", // easeInOutQuint - очень плавная
-          pseudoElement: "::view-transition-new(root)",
-        },
-      );
+    transition.ready
+      .then(() => {
+        // Новая тема проступает через размытый по краю круг
+        const frames = Array.from({ length: STEPS + 1 }, (_, i) => {
+          const t = i / STEPS;
+          const img = softCircle(origin.x, origin.y, easeInOutCubic(t) * Rmax);
+          return { maskImage: img, WebkitMaskImage: img, offset: t };
+        });
 
-      // 2. Анимируем старый слой (эффект глубины, будто новая тема его выталкивает)
-      document.documentElement.animate(
-        {
-          transform: ["scale(1)", "scale(0.95)"],
-          opacity: [1, 0.5],
-        },
-        {
-          duration: 850,
-          easing: "cubic-bezier(0.83, 0, 0.17, 1)",
-          pseudoElement: "::view-transition-old(root)",
-        },
-      );
-    });
+        document.documentElement.animate(frames, {
+          duration: DURATION,
+          easing: "linear",
+          fill: "both",
+          pseudoElement: "::view-transition-new(root)",
+        });
+
+        // Старая тема чуть отступает назад и теряет резкость
+        document.documentElement.animate(
+          {
+            transform: ["scale(1)", "scale(0.985)"],
+            filter: ["blur(0px) brightness(1)", "blur(2px) brightness(0.85)"],
+          },
+          {
+            duration: DURATION,
+            easing: "cubic-bezier(0.65, 0, 0.35, 1)",
+            fill: "both",
+            pseudoElement: "::view-transition-old(root)",
+          },
+        );
+      })
+      .catch(() => {});
   },
 
   initTheme: () => {

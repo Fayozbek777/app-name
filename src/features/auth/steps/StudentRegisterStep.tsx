@@ -20,6 +20,8 @@ interface Props {
   onOpenLegal?: (tab: "terms" | "privacy") => void;
 }
 
+type LegalType = "terms" | "privacy";
+
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 type FieldKey = "name" | "email" | "password" | "group" | "direction" | "agree";
 
@@ -242,7 +244,7 @@ export function StudentRegisterStep({
   const err = (k: FieldKey) =>
     errors[k] ? (
       <p
-        className="reg-field-error mt-1 text-xs font-medium text-red-500"
+        className="reg-field-error mt-1 text-[15px] font-medium text-red-500"
         role="alert"
         aria-live="polite"
       >
@@ -289,7 +291,7 @@ export function StudentRegisterStep({
           <div className="relative inline-block">
             <h1
               data-shared="title"
-              className="reg-title font-heading text-2xl font-bold leading-tight tracking-tight text-[var(--foreground)] sm:text-[1.75rem]"
+              className="reg-title font-heading text-2xl text-white font-bold leading-tight tracking-tight text-[var(--foreground)] sm:text-[1.75rem]"
             >
               {t("registerTitle")}
             </h1>
@@ -308,7 +310,7 @@ export function StudentRegisterStep({
               />
             </svg>
           </div>
-          <p className="mt-1 text-xs text-[var(--muted-foreground)] sm:text-sm">
+          <p className="mt-1 text-xs text-[var(--muted-foreground)] text-white sm:text-sm">
             {t("registerSubtitle")}
           </p>
         </div>
@@ -480,7 +482,7 @@ export function StudentRegisterStep({
             aria-invalid={!!errors.agree}
             className="pdp-focus mt-0.5 h-4 w-4 rounded border-[var(--input)] bg-[var(--card)] accent-[var(--primary)]"
           />
-          <span className="leading-relaxed transition-colors group-hover:text-[var(--foreground)]">
+          <span className="leading-relaxed  text-white text-[16px] transition-colors  ">
             {t("agreePrefix")}{" "}
             <button
               type="button"
@@ -534,7 +536,7 @@ export function StudentRegisterStep({
         </button>
       </div>
 
-      <p className="form-item text-center text-sm text-[var(--muted-foreground)]">
+      <p className="form-item text-center text-[15px] text-white text-sm text-[var(--muted-foreground)]">
         {t("alreadyHaveAccount")}{" "}
         <button
           type="button"

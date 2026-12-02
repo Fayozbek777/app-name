@@ -215,7 +215,7 @@ export function TeacherRegisterStep({ onSuccess, onLogin, onBack }: Props) {
   const err = (k: FieldKey) =>
     errors[k] ? (
       <p
-        className="mt-1 text-xs font-medium text-red-500"
+        className="mt-1 text-[15px] font-medium text-red-500"
         role="alert"
         aria-live="polite"
       >
@@ -252,7 +252,7 @@ export function TeacherRegisterStep({ onSuccess, onLogin, onBack }: Props) {
           <div className="relative inline-block">
             <h1
               data-shared="title"
-              className="tr-title font-heading text-2xl font-bold leading-tight tracking-tight text-[var(--foreground)] sm:text-[1.75rem]"
+              className="tr-title font-heading text-white text-2xl font-bold leading-tight tracking-tight text-[var(--foreground)] sm:text-[1.75rem]"
             >
               {t("teacherRegisterTitle")}
             </h1>
@@ -271,7 +271,7 @@ export function TeacherRegisterStep({ onSuccess, onLogin, onBack }: Props) {
               />
             </svg>
           </div>
-          <p className="mt-1 text-xs text-[var(--muted-foreground)] sm:text-sm">
+          <p className="mt-1 text-[15px]  text-white text-[var(--muted-foreground)] sm:text-sm">
             {t("teacherRegisterSubtitle")}
           </p>
         </div>
@@ -418,7 +418,7 @@ export function TeacherRegisterStep({ onSuccess, onLogin, onBack }: Props) {
         </button>
       </div>
 
-      <p className="form-item text-center text-sm text-[var(--muted-foreground)]">
+      <p className="form-item text-center text-[15px] text-white text-sm text-[var(--muted-foreground)]">
         {t("alreadyHaveAccount")}{" "}
         <button
           type="button"

@@ -1,4 +1,63 @@
 export default {
+  legal: {
+    close: "Close",
+    closeCta: "Close",
+    accept: "I accept the terms",
+    tabs: {
+      terms: "Terms",
+      privacy: "Privacy",
+    },
+    terms: {
+      title: "Terms of Use",
+      sections: {
+        general: {
+          h: "General provisions",
+          p: "The PDP Ecosystem platform provides access to learning materials, schedule, progress tracking and team projects. By registering, you confirm that you have read and accepted these terms.",
+        },
+        account: {
+          h: "Account",
+          p: "You are responsible for the accuracy of the data provided during registration and for keeping access to your account secure. Do not share your password with third parties.",
+        },
+        rules: {
+          h: "Rules of use",
+          p: "It is prohibited to disrupt the platform, bypass access restrictions, or publish materials that violate the rights of others or the law.",
+        },
+        materials: {
+          h: "Learning materials",
+          p: "Course materials are protected by copyright and are intended for personal learning. Copying and distribution without the consent of the rights holder are not allowed.",
+        },
+        changes: {
+          h: "Changes to the terms",
+          p: "The terms may be updated. We will notify you of significant changes in your account.",
+        },
+      },
+    },
+    privacy: {
+      title: "Privacy Policy",
+      sections: {
+        collect: {
+          h: "What data we collect",
+          p: "Name, contact details, information about the learning process (schedule, progress, scores) and technical data about the use of the platform.",
+        },
+        why: {
+          h: "Why we need this data",
+          p: "To provide access to the platform, personalize learning, send notifications and improve the service.",
+        },
+        thirdParties: {
+          h: "Transfer to third parties",
+          p: "We do not sell personal data. Transfer is possible only to service partners necessary for the operation of the platform, and as required by law.",
+        },
+        storage: {
+          h: "Storage and protection",
+          p: "Data is stored for the duration of the studies and a reasonable period after it. We apply organizational and technical protection measures.",
+        },
+        rights: {
+          h: "Your rights",
+          p: "You can request access to your data, its correction or deletion through support in your account.",
+        },
+      },
+    },
+  },
   back: "Back",
   backToLogin: "Back to login",
   login: "Login",
@@ -169,7 +228,6 @@ export default {
   },
 
   banner: {
-    platformOnline: "Platform online",
     segments: {
       academy: {
         label: "Academy",

@@ -222,7 +222,7 @@ export function LoginStep({
         <div className="relative inline-block">
           <h1
             data-shared="title"
-            className="login-title font-heading text-2xl font-bold leading-tight tracking-tight text-[var(--foreground)] sm:text-[2rem]"
+            className="text-white login-title font-heading text-2xl font-bold leading-tight tracking-tight text-[var(--foreground)] sm:text-[2rem]"
           >
             {t("loginTitle")}
           </h1>
@@ -242,7 +242,7 @@ export function LoginStep({
           </svg>
         </div>
 
-        <p className="text-sm text-[var(--muted-foreground)]">
+        <p className="text-sm  text-white text-[var(--muted-foreground)]">
           {t("loginSubtitle")}
         </p>
       </div>
@@ -312,7 +312,7 @@ export function LoginStep({
         <button
           type="button"
           onClick={onForgotPassword}
-          className="pdp-focus rounded text-xs font-medium text-[var(--primary)] transition-colors hover:text-[var(--primary-hover)] hover:underline"
+          className="pdp-focus rounded text-[16px] text-white text-xs font-medium text-[var(--primary)] transition-colors hover:text-[var(--primary-hover)] hover:underline"
         >
           {t("forgotPassword")}
         </button>
@@ -356,12 +356,12 @@ export function LoginStep({
         </button>
       </div>
 
-      <p className="login-item text-center text-sm text-[var(--muted-foreground)]">
+      <p className="login-item text-white text-[16px] text-center text-sm text-[var(--muted-foreground)]">
         {t("noAccount")}{" "}
         <button
           type="button"
           onClick={onCreateAccount}
-          className="pdp-focus rounded font-semibold text-[var(--primary)] transition-colors hover:text-[var(--primary-hover)] hover:underline"
+          className="pdp-focus rounded font-bold text-[var(--primary)] transition-colors hover:text-[var(--primary-hover)] hover:underline"
         >
           {t("createAccount")}
         </button>

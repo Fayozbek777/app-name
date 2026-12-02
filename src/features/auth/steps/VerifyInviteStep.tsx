@@ -280,7 +280,7 @@ export function VerifyInviteStep({ onSuccess, onBack }: Props) {
           <div className="relative inline-block">
             <h1
               data-shared="title"
-              className="vi-title font-heading text-2xl font-bold leading-tight tracking-tight text-[var(--foreground)] sm:text-[1.75rem]"
+              className="vi-title font-heading text-2xl text-white font-bold leading-tight tracking-tight text-[var(--foreground)] sm:text-[1.75rem]"
             >
               {t("inviteTitle")}
             </h1>
@@ -299,7 +299,7 @@ export function VerifyInviteStep({ onSuccess, onBack }: Props) {
               />
             </svg>
           </div>
-          <p className="mt-1.5 text-sm text-[var(--muted-foreground)]">
+          <p className="font-bold mt-1.5 text-sm text-white text-[var(--muted-foreground)]">
             {t("inviteSubtitle")}
           </p>
         </div>
@@ -340,7 +340,7 @@ export function VerifyInviteStep({ onSuccess, onBack }: Props) {
         </div>
         {error && (
           <p
-            className="mt-2 text-xs font-medium text-red-500"
+            className="mt-2 text-xs  text-[14px]   font-bold font-medium text-red-500"
             role="alert"
             aria-live="polite"
           >
@@ -395,8 +395,8 @@ export function VerifyInviteStep({ onSuccess, onBack }: Props) {
           onClick={onBack}
           className="pdp-focus flex w-full items-center justify-center gap-2 rounded-xl border border-[var(--border)] bg-transparent px-5 py-3 text-sm font-medium text-[var(--foreground)] transition-colors hover:bg-[var(--muted)] active:scale-[0.99]"
         >
-          <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-          <span>{t("back")}</span>
+          <ArrowLeft className="h-4 w-4 text-white " aria-hidden="true" />
+          <span className="text-white">{t("back")}</span>
         </button>
       </div>
 

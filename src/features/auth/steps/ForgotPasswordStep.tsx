@@ -180,7 +180,7 @@ export function ForgotPasswordStep({ onSendCode, onBackToLogin }: Props) {
         <div className="relative inline-block">
           <h1
             data-shared="title"
-            className="fp-title font-heading text-2xl font-bold leading-tight tracking-tight text-[var(--foreground)]"
+            className="fp-title  text-white font-heading text-2xl font-bold leading-tight tracking-tight text-[var(--foreground)]"
           >
             {t("forgotTitle")}
           </h1>
@@ -199,7 +199,7 @@ export function ForgotPasswordStep({ onSendCode, onBackToLogin }: Props) {
             />
           </svg>
         </div>
-        <p className="text-sm text-[var(--muted-foreground)]">
+        <p className="text-sm text-white text-[var(--muted-foreground)]">
           {t("forgotSubtitle")}
         </p>
       </div>
@@ -225,7 +225,7 @@ export function ForgotPasswordStep({ onSendCode, onBackToLogin }: Props) {
         {error && (
           <p
             id="fp-error"
-            className="mt-1.5 text-xs font-medium text-red-500"
+            className="mt-1.5 text-xs   font-medium text-red-500"
             role="alert"
             aria-live="polite"
           >
@@ -270,7 +270,7 @@ export function ForgotPasswordStep({ onSendCode, onBackToLogin }: Props) {
         <button
           type="button"
           onClick={onBackToLogin}
-          className="pdp-focus inline-flex w-full items-center justify-center gap-1.5 rounded text-xs font-medium text-[var(--muted-foreground)] transition-colors hover:text-[var(--foreground)] hover:underline"
+          className="pdp-focus text-white text-[15px] inline-flex w-full items-center justify-center gap-1.5 rounded text-xs font-medium text-[var(--muted-foreground)] transition-colors hover:text-[var(--foreground)] hover:underline"
         >
           <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
           {t("backToLogin")}

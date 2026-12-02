@@ -37,11 +37,13 @@ export function WorkspaceLoadingStep({ label, description }: Props = {}) {
               style={{ display: "block" }}
             />
           </span>
-          <h1 className="font-heading text-2xl font-bold leading-tight tracking-tight text-[var(--foreground)]">
+          <h1 className="font-heading text-white text-2xl font-bold leading-tight tracking-tight text-[var(--foreground)]">
             {labelText}
           </h1>
         </div>
-        <p className="text-sm text-[var(--muted-foreground)]">{descText}</p>
+        <p className="text-white text-sm text-[var(--muted-foreground)]">
+          {descText}
+        </p>
       </div>
 
       <div

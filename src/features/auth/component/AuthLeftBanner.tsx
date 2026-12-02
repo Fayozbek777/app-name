@@ -229,7 +229,7 @@ export function AuthLeftBanner() {
   return (
     <div
       ref={rootRef}
-      className="pdp-noise relative flex h-full min-h-[36rem] w-full flex-col justify-between overflow-hidden p-[clamp(1.5rem,3.2vw,3.5rem)] text-white"
+      className="relative flex h-full min-h-[36rem] w-full flex-col justify-between overflow-hidden p-[clamp(1.5rem,3.2vw,3.5rem)] text-white"
     >
       <CustomCursor />
 
@@ -266,9 +266,14 @@ export function AuthLeftBanner() {
 
       <header className="stagger-item relative z-10 flex items-center justify-between gap-4">
         <div className="group flex cursor-default items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-[10px] border border-white/[0.08] bg-[var(--primary)] font-heading text-[13px] font-semibold tracking-[0.08em] text-white shadow-[0_1px_0_rgba(255,255,255,0.12)_inset,0_10px_30px_-14px_rgba(0,0,0,0.6)] transition-colors duration-300 group-hover:bg-[var(--primary-hover)]">
-            PDP
+          <div className="flex h-12 w-12 items-center justify-center overflow-hidden rounded-[12px] border border-white/[0.08] bg-[var(--primary)] shadow-[0_1px_0_rgba(255,255,255,0.12)_inset,0_10px_30px_-14px_rgba(0,0,0,0.6)] transition-colors duration-300 group-hover:bg-[var(--primary-hover)]">
+            <img
+              src="../../../../public/photo_2026-12-02_11-03-33.jpg"
+              alt="PDP"
+              className="h-full w-full object-cover"
+            />
           </div>
+
           <span className="font-heading text-[15px] font-medium tracking-tight text-slate-200 transition-colors group-hover:text-white">
             Ecosystem
           </span>
@@ -278,7 +283,6 @@ export function AuthLeftBanner() {
             <span className="absolute inset-0 rounded-full bg-[var(--primary)]/40" />
             <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[var(--primary)]" />
           </span>
-          {t("banner.platformOnline")}
         </span>
       </header>
 
@@ -319,7 +323,7 @@ export function AuthLeftBanner() {
                   aria-controls="seg-panel"
                   tabIndex={isActive ? 0 : -1}
                   onClick={() => setActive(i)}
-                  className={`pdp-focus relative px-1 pb-2 text-[12px] font-medium uppercase tracking-[0.14em] transition-colors duration-300 ${
+                  className={`pdp-focus relative px-1 pb-2 text-[16px] font-medium uppercase tracking-[0.14em] transition-colors duration-300 ${
                     isActive
                       ? "text-white"
                       : "text-slate-500 hover:text-slate-300"
@@ -371,7 +375,7 @@ export function AuthLeftBanner() {
           aria-labelledby={`seg-tab-${seg.id}`}
           className="stagger-item"
         >
-          <p className="seg-swap mt-5 min-h-[4.5rem] max-w-[26rem] text-[14px] leading-relaxed text-slate-400">
+          <p className="seg-swap mt-5 min-h-[4.5rem] max-w-[26rem] text-[18px] leading-relaxed text-slate-400">
             {seg.desc}
           </p>
         </div>
@@ -408,11 +412,11 @@ export function AuthLeftBanner() {
           ))}
         </div>
 
-        <footer className="stagger-item flex items-center justify-between gap-4 text-[11px] uppercase tracking-[0.12em] text-slate-500">
+        <footer className="stagger-item flex items-center justify-between text-white gap-4 text-[11px] uppercase tracking-[0.12em] text-slate-500">
           <span className="transition-colors hover:text-slate-300">
             {t("banner.copyright", { year: new Date().getFullYear() })}
           </span>
-          <span className="inline-flex cursor-default items-center gap-1.5 tabular-nums transition-colors hover:text-slate-300">
+          <span className="inline-flex cursor-default items-center gap-1.5 text-white tabular-nums transition-colors hover:text-slate-300">
             <Clock3 className="h-3 w-3" aria-hidden />
             {t("banner.tashkent")} · {time}
           </span>

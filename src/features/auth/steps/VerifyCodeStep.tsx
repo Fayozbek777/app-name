@@ -292,7 +292,7 @@ export function VerifyCodeStep({ onVerify, onBackToLogin, email }: Props) {
         <div className="relative inline-block">
           <h1
             data-shared="title"
-            className="vc-title font-heading text-2xl font-bold leading-tight tracking-tight text-[var(--foreground)]"
+            className="vc-title text-white font-heading text-2xl font-bold leading-tight tracking-tight text-[var(--foreground)]"
           >
             {t("verifyTitle")}
           </h1>
@@ -311,7 +311,7 @@ export function VerifyCodeStep({ onVerify, onBackToLogin, email }: Props) {
             />
           </svg>
         </div>
-        <p className="text-sm text-[var(--muted-foreground)]">
+        <p className="text-sm  text-white text-[var(--muted-foreground)]">
           {masked
             ? t("verifySubtitleWithEmail", { email: masked })
             : t("verifySubtitle")}
@@ -402,10 +402,10 @@ export function VerifyCodeStep({ onVerify, onBackToLogin, email }: Props) {
           onClick={handleResend}
           disabled={cooldown > 0}
           aria-live="polite"
-          className="pdp-focus inline-flex items-center gap-1.5 rounded font-medium text-[var(--primary)] transition-colors hover:text-[var(--primary-hover)] hover:underline disabled:cursor-not-allowed disabled:text-[var(--muted-foreground)] disabled:no-underline"
+          className="pdp-focus text-white text-[15px] inline-flex items-center gap-1.5 rounded font-medium text-[var(--primary)] transition-colors hover:text-[var(--primary-hover)] hover:underline disabled:cursor-not-allowed disabled:text-[var(--muted-foreground)] disabled:no-underline"
         >
           <RefreshCw
-            className={`h-3.5 w-3.5 ${cooldown > 0 ? "" : "transition-transform duration-500 hover:rotate-180"}`}
+            className={`h-3.5 w-3.5 ${cooldown > 0 ? "" : " transition-transform duration-500 hover:rotate-180"}`}
             aria-hidden="true"
           />
           {cooldown > 0 ? t("resendIn", { seconds: cooldown }) : t("resend")}
@@ -413,7 +413,7 @@ export function VerifyCodeStep({ onVerify, onBackToLogin, email }: Props) {
         <button
           type="button"
           onClick={onBackToLogin}
-          className="pdp-focus inline-flex items-center gap-1.5 rounded text-[var(--muted-foreground)] transition-colors hover:text-[var(--foreground)] hover:underline"
+          className="text-white text-[15px] pdp-focus inline-flex items-center gap-1.5 rounded text-[var(--muted-foreground)] transition-colors hover:text-[var(--foreground)] hover:underline"
         >
           <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
           {t("backToLogin")}

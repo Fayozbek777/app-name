@@ -179,6 +179,8 @@
   }
 }
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 /* ==========================================================================
    5. SKELETON SHIMMER
    ========================================================================== */
@@ -409,29 +411,8 @@
   backdrop-filter: blur(2px) saturate(1.05);
 }
 
-.pdp-aside {
-  background-color: transparent;
-}
-
 /* ==========================================================================
    9. PREMIUM SEAM — мягкая растушёвка стыка (без линии)
-   ========================================================================== */
-.pdp-seam {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  right: -1px;
-  width: clamp(64px, 8vw, 128px);
-  pointer-events: none;
-  background: linear-gradient(
-    to right,
-    transparent 0%,
-    color-mix(in srgb, var(--background) 12%, transparent) 45%,
-    color-mix(in srgb, var(--background) 26%, transparent) 100%
-  );
-  mix-blend-mode: normal;
-}
-
 /* Деликатный «свет» за формой (не неон, а атмосфера) */
 .pdp-form-glow {
   position: absolute;
@@ -541,7 +522,17 @@
   justify-content: center;
   gap: 8px;
 }
-
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-old(root) {
+  z-index: 1;
+}
+::view-transition-new(root) {
+  z-index: 2;
+}
 /* Переопределяем дефолтные стили react-tagcloud */
 .pdp-tag-cloud span {
   display: inline-block;

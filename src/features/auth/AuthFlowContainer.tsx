@@ -11,6 +11,8 @@ import { VerifyCodeStep } from "./steps/VerifyCodeStep";
 import { SetNewPasswordStep } from "./steps/SetNewPasswordStep";
 import { PasswordUpdatedStep } from "./steps/PasswordUpdatedStep";
 import { WorkspaceLoadingStep } from "./steps/WorkspaceLoadingStep";
+import { LegalModal, type LegalTab } from "../../shared/ui/LegalModal";
+import { useAuthPrivacyStore } from "../../store/privacy/useAuthPrivacy";
 
 export type AuthStep =
   | "welcome"
@@ -25,7 +27,6 @@ export type AuthStep =
   | "password-updated"
   | "workspace-loading";
 
-// Определяем порядок шагов, чтобы понимать, куда мы двигаемся (вперед или назад)
 const STEP_ORDER: AuthStep[] = [
   "welcome",
   "choose-role",
@@ -42,18 +43,39 @@ const STEP_ORDER: AuthStep[] = [
 
 export function AuthFlowContainer() {
   const [step, setStep] = useState<AuthStep>("welcome");
-  const containerRef = useRef<HTMLDivElement>(null);
 
-  // Храним предыдущий шаг и направление анимации
+  const lastLegalTab = useAuthPrivacyStore((s) => s.lastLegalTab);
+  const acceptLegal = useAuthPrivacyStore((s) => s.acceptLegal);
+  const setLastLegalTab = useAuthPrivacyStore((s) => s.setLastLegalTab);
+
+  const [legalOpen, setLegalOpen] = useState(false);
+  const [legalTab, setLegalTab] = useState<LegalTab>(lastLegalTab);
+
+  const containerRef = useRef<HTMLDivElement>(null);
   const prevStepRef = useRef<AuthStep>("welcome");
   const directionRef = useRef<1 | -1>(1);
+
+  const openLegal = useCallback(
+    (tab: LegalTab) => {
+      setLegalTab(tab);
+      setLastLegalTab(tab);
+      setLegalOpen(true);
+    },
+    [setLastLegalTab],
+  );
+
+  const closeLegal = useCallback(() => setLegalOpen(false), []);
+
+  const handleAccept = useCallback(() => {
+    acceptLegal(legalTab);
+    setLegalOpen(false);
+  }, [acceptLegal, legalTab]);
 
   const go = useCallback(
     (next: AuthStep) => {
       const currentIndex = STEP_ORDER.indexOf(step);
       const nextIndex = STEP_ORDER.indexOf(next);
 
-      // Определяем направление слайда
       directionRef.current = nextIndex > currentIndex ? 1 : -1;
       prevStepRef.current = step;
 
@@ -62,7 +84,6 @@ export function AuthFlowContainer() {
     [step],
   );
 
-  // Анимация перехода между шагами через GSAP
   useLayoutEffect(() => {
     if (!containerRef.current || step === prevStepRef.current) return;
 
@@ -71,7 +92,6 @@ export function AuthFlowContainer() {
     const dir = directionRef.current;
 
     mm.add("(prefers-reduced-motion: no-preference)", () => {
-      // Сбрасываем скролл контейнера наверх при смене шага
       root.scrollTo({ top: 0 });
 
       const ctx = gsap.context(() => {
@@ -130,6 +150,7 @@ export function AuthFlowContainer() {
             onSuccess={() => go("workspace-loading")}
             onLogin={() => go("login")}
             onBack={() => go("choose-role")}
+            onOpenLegal={openLegal}
           />
         );
 
@@ -192,6 +213,16 @@ export function AuthFlowContainer() {
   return (
     <div ref={containerRef} className="w-full h-full flex flex-col">
       {renderStep()}
+      <LegalModal
+        open={legalOpen}
+        tab={legalTab}
+        onTabChange={(tab) => {
+          setLegalTab(tab);
+          setLastLegalTab(tab);
+        }}
+        onClose={closeLegal}
+        onAccept={handleAccept}
+      />
     </div>
   );
 }

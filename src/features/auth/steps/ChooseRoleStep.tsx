@@ -207,7 +207,7 @@ export function ChooseRoleStep({
         <div className="relative inline-block">
           <h1
             data-shared="title"
-            className="role-title font-heading text-2xl font-bold tracking-tight text-[var(--foreground)] sm:text-3xl"
+            className="role-title font-heading text-2xl text-white font-bold tracking-tight text-[var(--foreground)] sm:text-3xl"
           >
             {t("roleTitle")}
           </h1>
@@ -226,7 +226,7 @@ export function ChooseRoleStep({
             />
           </svg>
         </div>
-        <p className="text-sm text-[var(--muted-foreground)]">
+        <p className="text-sm  text-white text-[var(--muted-foreground)]">
           {t("roleSubtitle")}
         </p>
       </div>
@@ -272,10 +272,10 @@ export function ChooseRoleStep({
                   />
                 </div>
                 <div className="min-w-0 flex-1">
-                  <div className="font-heading font-semibold text-[var(--foreground)] transition-colors group-hover:text-[var(--primary)]">
+                  <div className="font-heading font-semibold text-[var(--foreground)] transition-colors duration-300 group-hover:text-[#f4f6f8]">
                     {r.title}
                   </div>
-                  <div className="mt-0.5 text-xs text-[var(--muted-foreground)]">
+                  <div className="mt-0.5 text-[14px] text-[var(--muted-foreground)] transition-colors duration-300 group-hover:text-[#f4f6f8]">
                     {r.desc}
                   </div>
                 </div>
@@ -288,13 +288,12 @@ export function ChooseRoleStep({
           );
         })}
       </div>
-
-      <p className="text-center text-sm text-[var(--muted-foreground)]">
+      <p className="text-center text-[15px] text-white leading-relaxed text-[var(--muted-foreground)] dark:text-[#f4f6f8]">
         {t("haveAccount")}{" "}
         <button
           type="button"
           onClick={onLogin}
-          className="pdp-focus rounded font-semibold text-[var(--primary)] hover:underline"
+          className="pdp-focus ml-1 rounded font-semibold text-[18px] text-[var(--primary)] underline-offset-4 transition-colors duration-200 hover:text-[var(--primary-hover)] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)]/40"
         >
           {t("login")}
         </button>
