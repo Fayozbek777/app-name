@@ -279,12 +279,25 @@ export function WelcomeStep({ onGetStarted, onLogin }: Props) {
             role="img"
             className="flex h-9 w-9 items-center justify-center rounded-[10px] border border-white/[0.08] bg-[var(--primary)] text-[12px] font-semibold tracking-[0.08em] text-white shadow-[0_1px_0_rgba(255,255,255,0.12)_inset,0_8px_22px_-14px_rgba(0,0,0,0.6)]"
           >
-            <div className="flex h-12 w-12 items-center justify-center overflow-hidden rounded-[12px] border border-white/[0.08] bg-[var(--primary)] shadow-[0_1px_0_rgba(255,255,255,0.12)_inset,0_10px_30px_-14px_rgba(0,0,0,0.6)] transition-colors duration-300 group-hover:bg-[var(--primary-hover)]">
-              <img
-                src="../../../../public/photo_2026-12-02_11-03-33.jpg"
-                alt="PDP"
-                className="h-full w-full object-cover"
+            <div className="relative">
+              {/* свечение под логотипом (только на ховере) */}
+              <div
+                aria-hidden
+                className="absolute inset-0 rounded-[12px] bg-[var(--primary)] opacity-0 blur-lg transition-opacity duration-500 group-hover:opacity-35"
               />
+
+              <div className="relative flex h-10 w-10 items-center justify-center overflow-hidden rounded-[12px] border border-white/[0.12] bg-[var(--primary)] shadow-[0_1px_0_rgba(255,255,255,0.18)_inset,0_12px_30px_-14px_rgba(0,0,0,0.75)] transition-all duration-300 group-hover:scale-[1.03] group-hover:border-white/[0.20] group-hover:bg-[var(--primary-hover)]">
+                <img
+                  src="../../../../public/logos/logo.jpg"
+                  alt="PDP"
+                  className="h-full w-full object-cover"
+                />
+
+                <span
+                  aria-hidden
+                  className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/60 to-transparent"
+                />
+              </div>
             </div>
           </div>
           <span className="font-heading text-white text-[15px] font-medium tracking-tight">

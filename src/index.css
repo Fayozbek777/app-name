@@ -1,4 +1,21 @@
 @import "tailwindcss";
+@font-face {
+  font-family: "Inter";
+  src:
+    url("/fonts/Inter.woff2") format("woff2-variations"),
+    url("/fonts/Inter.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "DejaVu Sans Mono";
+  src: url("/fonts/DejaVuSansMono.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
 
 /* ==========================================================================
    1. ДИЗАЙН-ТОКЕНЫ (СВЕТЛАЯ ТЕМА ПО УМОЛЧАНИЮ)
@@ -40,13 +57,12 @@
   --destructive: #ef4444;
   --destructive-foreground: #ffffff;
   --coin: #facc15;
-
   --radius: 0.75rem;
   --font-sans:
     "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-heading: "Plus Jakarta Sans", "Inter", sans-serif;
+  --font-heading: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "DejaVu Sans Mono", ui-monospace, SFMono-Regular, monospace;
 }
-
 /* ==========================================================================
    2. ДИЗАЙН-ТОКЕНЫ (ТЁМНАЯ ТЕМА)
    ========================================================================== */
@@ -96,8 +112,9 @@
 
   html {
     font-family: var(--font-sans);
-    scroll-behavior: smooth;
+    /* Убрали scroll-behavior: smooth, за плавность теперь отвечает Lenis */
     -webkit-text-size-adjust: 100%;
+    overscroll-behavior-y: none;
     text-size-adjust: 100%;
     -webkit-tap-highlight-color: transparent;
   }
@@ -109,7 +126,8 @@
     background-color: var(--background);
     color: var(--foreground);
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
-    overflow-x: hidden;
+    /* Заменили hidden на clip — горизонтальный скролл всё так же режется, но Lenis не ломается */
+    overflow-x: clip;
   }
 
   #root {
@@ -127,17 +145,17 @@
     font-family: var(--font-heading);
     letter-spacing: -0.02em;
   }
+}
 
-  .tabular-nums {
-    font-variant-numeric: tabular-nums;
-  }
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
 
-  @media screen and (max-width: 768px) {
-    input,
-    select,
-    textarea {
-      font-size: 16px !important;
-    }
+@media screen and (max-width: 768px) {
+  input,
+  select,
+  textarea {
+    font-size: 16px !important;
   }
 }
 
@@ -277,7 +295,8 @@
     linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
   background-size: 44px 44px;
   animation: pdp-grid-drift 14s linear infinite;
-  will-change: transform;
+  /* will-change: transform;  — убрано: постоянный слой на крупной области
+     заставляет GPU держать лишний compositing-слой и тормозит скролл. */
 }
 @keyframes pdp-grid-drift {
   to {
@@ -287,7 +306,9 @@
 
 .pdp-marquee-track {
   animation: pdp-marquee 34s linear infinite;
-  will-change: transform;
+  /* will-change: transform; — убрано по той же причине: постоянный слой
+     на широкой бегущей строке. Анимация и так идёт через transform,
+     GPU справится без явного will-change. */
 }
 .pdp-marquee:hover .pdp-marquee-track {
   animation-play-state: paused;
@@ -384,10 +405,14 @@
   opacity: 0.9;
 }
 
+/* Второй слой: раньше был filter: blur(28px) + scale(1.1) на полноэкранном
+   видео — это очень дорого при скролле (пересчёт блюра на каждом кадре).
+   Ослабили: лёгкий blur через blur(6px) + saturate, без scale-композитинга. */
 [data-pdp-video] video:nth-of-type(2) {
-  opacity: 0.35;
-  filter: blur(28px) saturate(1.1);
-  transform: scale(1.1);
+  opacity: 0.3;
+  filter: blur(6px) saturate(1.1);
+  /* transform: scale(1.1); — убрано: scale на полноэкранном слое
+     дополнительно нагружает compositing. */
 }
 
 [data-pdp-video] .pdp-video-scrim {
@@ -500,8 +525,9 @@
 ::view-transition-new(root) {
   z-index: 2;
 }
+
 /* ==========================================================================
-   PDP TagCloud — Premium Sphere Style
+   13. PDP TagCloud — Premium Sphere Style (ОБЪЕДИНЕНО, БЕЗ ДУБЛЕЙ)
    ========================================================================== */
 .pdp-tag-cloud-container {
   position: relative;
@@ -522,18 +548,21 @@
   justify-content: center;
   gap: 8px;
 }
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation: none;
-  mix-blend-mode: normal;
+
+.pdp-tag-cloud ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
 }
-::view-transition-old(root) {
-  z-index: 1;
+
+.pdp-tag-cloud li {
+  padding: 0 !important;
+  margin: 0 !important;
 }
-::view-transition-new(root) {
-  z-index: 2;
-}
-/* Переопределяем дефолтные стили react-tagcloud */
+
+/* Убрали backdrop-filter: blur(8px) — он дорогой для десятков тегов
+   и заставляет GPU пересчитывать blur при скролле.
+   transition: all заменён на точечные свойства. */
 .pdp-tag-cloud span {
   display: inline-block;
   padding: 6px 12px !important;
@@ -545,10 +574,12 @@
   font-family: var(--font-sans);
   font-weight: 500;
   letter-spacing: 0.02em;
-  transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1) !important;
+  transition:
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.3s ease,
+    border-color 0.3s ease,
+    background-color 0.3s ease !important;
   cursor: default;
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
   box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.05);
 }
 
@@ -563,57 +594,93 @@
   z-index: 10;
 }
 
-/* Убираем "детские" рандомные цвета, если они проскочат */
+/* Убираем «детские» рандомные цвета, если они проскочат */
 .pdp-tag-cloud span[style*="color"] {
   color: #94a3b8 !important;
 }
 .pdp-tag-cloud span[style*="color"]:hover {
   color: #ffffff !important;
 }
+
 /* ==========================================================================
-   PDP TagCloud — Premium Sphere
+   14. DASHBOARD GRID
    ========================================================================== */
-.pdp-tag-cloud {
-  width: 100% !important;
-  height: 100% !important;
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+@layer components {
+  .pdp-dashboard-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    min-height: 0;
+  }
+
+  @media (min-width: 1024px) {
+    .pdp-dashboard-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 380px;
+      gap: 1.5rem;
+      align-items: start;
+    }
+  }
+
+  /* Изолируем перерисовку карточек при скролле */
+  section,
+  article {
+    contain: layout style;
+  }
+
+  .pdp-dashboard-grid > * {
+    min-width: 0;
+    min-height: 0;
+  }
+
+  .pdp-col-left,
+  .pdp-col-right {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    min-height: 0;
+  }
+}
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+/* Кастомный скроллбар цвета #0D2F2C */
+.custom-scrollbar::-webkit-scrollbar,
+.pdp-scroll-thin::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
 }
 
-.pdp-tag-cloud ul {
-  list-style: none;
-  padding: 0;
-  margin: 0;
+.custom-scrollbar::-webkit-scrollbar-track,
+.pdp-scroll-thin::-webkit-scrollbar-track {
+  background: transparent;
 }
 
-.pdp-tag-cloud li {
-  padding: 0 !important;
-  margin: 0 !important;
+.custom-scrollbar::-webkit-scrollbar-thumb,
+.pdp-scroll-thin::-webkit-scrollbar-thumb {
+  background-color: #0d2f2c;
+  border-radius: 9999px;
+  transition: background-color 0.2s ease;
 }
 
-.pdp-tag-cloud span {
-  display: inline-block;
-  padding: 6px 14px !important;
-  border-radius: 8px !important;
-  border: 1px solid rgba(255, 255, 255, 0.08) !important;
-  background: rgba(255, 255, 255, 0.03) !important;
-  color: #cbd5e1 !important;
-  font-family: var(--font-sans);
-  font-weight: 500;
-  letter-spacing: 0.02em;
-  transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1) !important;
-  cursor: default;
-  backdrop-filter: blur(8px);
-  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.05);
+.custom-scrollbar::-webkit-scrollbar-thumb:hover,
+.pdp-scroll-thin::-webkit-scrollbar-thumb:hover {
+  background-color: #144742; /* Чуть светлее при наведении */
 }
 
-.pdp-tag-cloud span:hover {
-  color: #ffffff !important;
-  border-color: var(--primary) !important;
-  background: rgba(0, 181, 51, 0.15) !important;
-  transform: scale(1.1);
-  box-shadow: 0 10px 25px -10px rgba(0, 181, 51, 0.6) !important;
-  z-index: 100;
+.custom-scrollbar::-webkit-scrollbar-thumb:active,
+.pdp-scroll-thin::-webkit-scrollbar-thumb:active {
+  background-color: #00b533; /* Фирменный зелёный при перетаскивании */
+}
+
+/* Поддержка для Firefox */
+.custom-scrollbar,
+.pdp-scroll-thin {
+  scrollbar-width: thin;
+  scrollbar-color: #0d2f2c transparent;
 }

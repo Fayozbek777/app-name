@@ -4,6 +4,7 @@ import { gsap } from "gsap";
 import { AuthLeftBanner } from "../../features/auth/component/AuthLeftBanner";
 import { LanguageSwitcher } from "../../shared/ui/LanguageSwitcher";
 import { ThemeToggle } from "../../shared/ui/Theme/ThemeToggle";
+import { Link } from "react-router-dom";
 
 interface AuthLayoutProps {
   children: ReactNode;
@@ -61,7 +62,7 @@ export function AuthLayout({ children }: AuthLayoutProps) {
         <video
           ref={videoRef}
           className="pdp-video-main"
-          src="/asd.mp4"
+          src="../../../public/videos/asd.mp4"
           autoPlay
           muted
           loop
@@ -70,7 +71,7 @@ export function AuthLayout({ children }: AuthLayoutProps) {
         />
         <video
           className="pdp-video-blur"
-          src="/asd.mp4"
+          src="../../../public/videos/asd.mp4"
           autoPlay
           muted
           loop
@@ -83,6 +84,12 @@ export function AuthLayout({ children }: AuthLayoutProps) {
       {/* 2. ЛЕВАЯ ПАНЕЛЬ (Прозрачная) */}
       <aside className="relative z-10 sticky top-0 hidden h-dvh w-full flex-col lg:flex lg:w-[46%] xl:w-[48%]">
         <AuthLeftBanner />
+        <Link
+          to="/dashboard"
+          className=" text-white text-[25px] font-medium px-6 py-3 rounded-lg transition-colors"
+        >
+          PEREXOD PO DASHBOARD NAJMI NA MENYA (POTOM UBERU)
+        </Link>
       </aside>
 
       {/* 3. ПРАВАЯ ПАНЕЛЬ (Прозрачная, без фона и blur) */}

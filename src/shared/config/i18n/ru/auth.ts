@@ -1,4 +1,9 @@
 export default {
+  titleHelpDesc: {
+    description:
+      "Практические IT-курсы с менторами: от первых строк кода до первой работы в индустрии.",
+  },
+
   back: "Назад",
   backToLogin: "К входу",
   login: "Вход",
@@ -58,6 +63,7 @@ export default {
         },
       },
     },
+
     privacy: {
       title: "Политика конфиденциальности",
       sections: {

@@ -1,4 +1,9 @@
 export default {
+  titleHelpDesc: {
+    description:
+      "Practical IT courses with mentors: from your first lines of code to your first job in the industry.",
+  },
+
   legal: {
     close: "Close",
     closeCta: "Close",
@@ -32,6 +37,7 @@ export default {
         },
       },
     },
+
     privacy: {
       title: "Privacy Policy",
       sections: {
@@ -198,7 +204,7 @@ export default {
 
   welcome: {
     title1: "Welcome to PDP",
-    title2: "Ecosystem",
+    title2: "PDP",
     subtitle: "A single digital space for learning, growth and results.",
     features: {
       schedule: {

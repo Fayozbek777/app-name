@@ -1,5 +1,8 @@
 export default {
-  // ── общие ──
+  titleHelpDesc: {
+    description:
+      "Mentorlar bilan amaliy IT-kurslar: birinchi kod satrlaridan tortib sohadagi birinchi ishingizgacha.",
+  },
   back: "Orqaga",
   backToLogin: "Kirishga qaytish",
   login: "Kirish",
@@ -23,6 +26,7 @@ export default {
     subjectRequired: "Fanni koʻrsating",
     experienceRequired: "Tajribani koʻrsating",
   },
+
   portal: "Portal",
   footerCopyright: "© {{year}} PDP Education Ecosystem",
   legal: {
@@ -218,7 +222,7 @@ export default {
 
   // ── WelcomeStep ──
   welcome: {
-    title1: "Xush kelib siz",
+    title1: "Xushkelib siz",
     title2: "Ecosystem",
     subtitle: "O'qish, o'sish va natijaga erishish uchun yagona raqamli muhit.",
     features: {
