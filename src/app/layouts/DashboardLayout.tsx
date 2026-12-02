@@ -4,7 +4,6 @@ import { Toaster } from "sonner";
 import { Sidebar } from "../../widgets/sidebar/Sidebar";
 import { Header } from "../../widgets/header/Header";
 import { useSidebarStore } from "../../store/sidebar/useSidebarStore";
-import Lenis from "lenis";
 
 const CustomCursor = lazy(() =>
   import("../../shared/ui/CostumCursor").then((m) => ({
@@ -26,32 +25,6 @@ export function DashboardLayout() {
 
   const innerContentRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    const wrapperEl = contentRef.current;
-    const contentEl = innerContentRef.current;
-
-    if (!wrapperEl || !contentEl) return;
-
-    const lenis = new Lenis({
-      wrapper: wrapperEl,
-      content: contentEl,
-      smoothWheel: true,
-    });
-
-    let rafId: number;
-    function raf(time: number) {
-      lenis.raf(time);
-      rafId = requestAnimationFrame(raf);
-    }
-    rafId = requestAnimationFrame(raf);
-
-    return () => {
-      cancelAnimationFrame(rafId);
-      lenis.destroy();
-    };
-  }, []);
-
-  const contentRef = useRef<HTMLDivElement>(null);
   const location = useLocation();
 
   const handleCloseMobile = useCallback(() => {
@@ -86,10 +59,6 @@ export function DashboardLayout() {
   }, [handleKeyDown]);
 
   // Скролл вверх при смене маршрута
-  useEffect(() => {
-    contentRef.current?.scrollTo({ top: 0, behavior: "instant" });
-  }, [location.pathname]);
-
   return (
     <div className="pdp-app-bg relative h-dvh w-screen flex overflow-hidden text-[var(--foreground)]">
       {isPointerDevice && (
@@ -128,7 +97,6 @@ export function DashboardLayout() {
         <Header onOpenMobileMenu={handleOpenMobile} isMobileOpen={mobileOpen} />
 
         <main
-          ref={contentRef}
           className="flex-1 h-0 min-h-0 overflow-y-auto overflow-x-hidden
                      will-change-scroll transform-gpu
                      px-3 sm:px-5 lg:px-8 xl:px-10 2xl:px-12

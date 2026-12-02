@@ -25,9 +25,7 @@ export function MiniGamesList({
           to="/dnx"
           onClick={(e) => {
             e.preventDefault(); // Убери эту строку, если переход по ссылке всё же нужен
-            alert(
-              `Pashol Ketishim kk bugun OPammi oldiga TG olishim kk ulgirmadim krch dnx :((( `,
-            );
+            alert(` asdnpm :((( `);
           }}
         >
           <motion.button
