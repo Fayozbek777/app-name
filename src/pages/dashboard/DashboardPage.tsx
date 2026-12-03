@@ -1,4 +1,4 @@
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, type ComponentType } from "react";
 import { AlertCircle, RefreshCw } from "lucide-react";
 
 // Критичные компоненты первого экрана (импортируем напрямую, без index.ts)
@@ -9,41 +9,59 @@ import { UpcomingLessonCard } from "../../features/dashboard/components/right-pa
 import { GroupLeadersCard } from "../../features/dashboard/components/right-panel/GroupLeadersCard";
 import { useDashboardData } from "../../features/dashboard/models/dashboard.queries";
 
-function lazyWithFallback<T extends Record<string, any>>(
-  factory: () => Promise<T>,
-  named: keyof T,
+/**
+ * Ленивая загрузка модуля, который экспортирует либо `default`,
+ * либо named-компонент с именем `named`.
+ *
+ * Возвращает `LazyExoticComponent<ComponentType<P>>` — TS сохраняет пропсы,
+ * поэтому `<LibrarySection items={...} />` проходит проверку типов.
+ */
+function lazyWithFallback<P extends object>(
+  factory: () => Promise<Record<string, unknown>>,
+  named: string,
 ) {
-  return lazy(() =>
-    factory().then((m) => {
-      const comp = (m as any).default ?? (m as any)[named];
-      if (!comp) {
-        // Явная ошибка, чтобы сразу видеть, какой модуль кривой
-        throw new Error(
-          `[lazy] Module does not export "${String(named)}" nor a default component`,
-        );
-      }
-      return { default: comp };
-    }),
-  );
+  return lazy(async () => {
+    const m = await factory();
+    const comp =
+      (m.default as ComponentType<P> | undefined) ??
+      (m[named] as ComponentType<P> | undefined);
+
+    if (!comp) {
+      throw new Error(
+        `[lazy] Module does not export "${named}" nor a default component`,
+      );
+    }
+    return { default: comp };
+  });
 }
 
-// Тяжелые компоненты ниже сгиба — грузим отдельными чанками
-const LibrarySection = lazyWithFallback(
+// Тяжелые компоненты ниже сгиба — грузим отдельными чанками.
+// Пропсы явно указываем в generic, чтобы TS знал их на стороне JSX.
+const LibrarySection = lazyWithFallback<{
+  items: import("../../features/dashboard/types/dashboard.types").LibraryItem[];
+}>(
   () => import("../../features/dashboard/components/LibrarySection"),
   "LibrarySection",
 );
 
-const ServicesCarousel = lazyWithFallback(
+const ServicesCarousel = lazyWithFallback<{
+  services: import("../../features/dashboard/types/dashboard.types").ServiceItem[];
+}>(
   () => import("../../features/dashboard/components/ServicesCarousel"),
   "ServicesCarousel",
 );
 
-const WeeklyActivityChart = lazyWithFallback(
+const WeeklyActivityChart = lazyWithFallback<{
+  data: import("../../features/dashboard/types/dashboard.types").WeeklyActivity[];
+}>(
   () => import("../../features/dashboard/components/WeeklyActivityChart"),
   "WeeklyActivityChart",
 );
 
-const MiniGamesList = lazyWithFallback(
+const MiniGamesList = lazyWithFallback<{
+  games?: import("../../features/dashboard/types/dashboard.types").MiniGame[];
+  maxHeight?: string;
+}>(
   () => import("../../features/dashboard/components/right-panel/MiniGamesList"),
   "MiniGamesList",
 );
@@ -118,7 +136,6 @@ export default function DashboardPage() {
     homework,
     upcomingLesson,
     groupLeaders,
-    coinProgress,
     miniGames,
     weeklyActivity,
     library,

@@ -1,7 +1,7 @@
 // hooks/useMagnetic.ts
 import { useEffect, useRef, type RefObject } from "react";
 import { gsap } from "gsap";
-import { useReducedMotion } from "./useReducedMotion";
+import { useReducedMotion } from "./useReducerMotion";
 
 type Options = {
   /** 0..1 — доля смещения (по умолчанию 0.35) */

@@ -1,4 +1,9 @@
-import { useMemo } from "react";
+import {
+  memo,
+  useMemo,
+  type MemoExoticComponent,
+  type ReactElement,
+} from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { safeArray } from "../../../utils/safe-array";
 import { WeeklyActivity } from "../types/dashboard.types";
@@ -42,9 +47,13 @@ function shortDay(label: string): string {
   return map[lower] ?? label.slice(0, 3);
 }
 
-export function WeeklyActivityChart({ data }: { data?: WeeklyActivity[] }) {
+export interface WeeklyActivityChartProps {
+  data?: WeeklyActivity[];
+}
+
+function WeeklyActivityChartBase({ data }: WeeklyActivityChartProps) {
   const items = safeArray(data);
-  const reduce = useReducedMotion();
+  const reduce = useReducedMotion() ?? false;
 
   const { maxHours, totalHours, bestIndex } = useMemo(() => {
     if (!items.length) return { maxHours: 1, totalHours: 0, bestIndex: -1 };
@@ -253,5 +262,9 @@ export function WeeklyActivityChart({ data }: { data?: WeeklyActivity[] }) {
     </motion.section>
   );
 }
+
+export const WeeklyActivityChart: MemoExoticComponent<
+  (props: WeeklyActivityChartProps) => ReactElement | null
+> = memo(WeeklyActivityChartBase);
 
 export default WeeklyActivityChart;
