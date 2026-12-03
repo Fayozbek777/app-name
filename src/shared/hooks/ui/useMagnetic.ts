@@ -1,50 +1,255 @@
-import { useEffect, type RefObject } from "react";
+// hooks/useMagnetic.ts
+import { useEffect, useRef, type RefObject } from "react";
 import { gsap } from "gsap";
+import { useReducedMotion } from "./useReducerMotion";
+
+type Options = {
+  /** 0..1 — доля смещения (по умолчанию 0.35) */
+  strength?: number;
+  /** px — радиус магнита (по умолчанию 90) */
+  radius?: number;
+  /** во сколько увеличивать при hover (по умолчанию 1.03) */
+  scale?: number;
+  /** лёгкий 3D-tilt: max градусов по X/Y (по умолчанию 0 — выключено) */
+  tilt?: number;
+  /** слушать pointermove на window (магнит «тянется» даже вне bbox) */
+  useWindowMove?: boolean;
+  /** отключить полностью (например, когда disabled) */
+  disabled?: boolean;
+  /** колбэк на вход курсора в радиус */
+  onEnter?: () => void;
+  /** колбэк на выход из радиуса */
+  onLeave?: () => void;
+};
 
 /**
- * Магнитный эффект: элемент слегка тянется за курсором и пружинит обратно.
- * Работает только при fine-pointer и без prefers-reduced-motion.
+ * Магнитный hover-эффект для CTA/кнопок.
+ *
+ * - Только `(hover: hover) and (pointer: fine)`.
+ * - Уважает `prefers-reduced-motion: reduce` (полностью выключается).
+ * - Вне вьюпорта — listeners снимаются (IntersectionObserver).
+ * - Использует `gsap.quickTo` (быстрее, чем `gsap.to` в цикле).
+ * - Cleanup: снимает listeners + сбрасывает `will-change` и transform-свойства.
+ *
+ * Пример:
+ * ```tsx
+ * const ref = useMagnetic<HTMLButtonElement>({ strength: 0.4, tilt: 6 });
+ * return <button ref={ref}>Get started</button>;
+ * ```
  */
-export function useMagnetic<T extends HTMLElement>(
-  ref: RefObject<T | null>,
-  strength = 0.25,
-) {
+export function useMagnetic<T extends HTMLElement = HTMLButtonElement>(
+  opts: Options = {},
+): RefObject<T | null> {
+  const {
+    strength = 0.35,
+    radius = 90,
+    scale = 1.03,
+    tilt = 0,
+    useWindowMove = false,
+    disabled,
+    onEnter,
+    onLeave,
+  } = opts;
+
+  const ref = useRef<T | null>(null);
+  const reduce = useReducedMotion();
+
   useEffect(() => {
     const el = ref.current;
-    if (!el) return;
+    if (!el || disabled) return;
 
-    const mm = gsap.matchMedia();
-    mm.add(
-      "(prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine)",
-      () => {
-        const onMove = (e: PointerEvent) => {
-          const r = el.getBoundingClientRect();
-          gsap.to(el, {
-            x: (e.clientX - r.left - r.width / 2) * strength,
-            y: (e.clientY - r.top - r.height / 2) * strength,
-            duration: 0.4,
-            ease: "power2.out",
-            overwrite: "auto",
-          });
-        };
-        const onLeave = () => {
-          gsap.to(el, {
-            x: 0,
-            y: 0,
-            duration: 0.8,
-            ease: "elastic.out(1, 0.35)",
-            overwrite: "auto",
-          });
-        };
-        el.addEventListener("pointermove", onMove);
-        el.addEventListener("pointerleave", onLeave);
-        return () => {
-          el.removeEventListener("pointermove", onMove);
-          el.removeEventListener("pointerleave", onLeave);
-        };
-      },
-    );
+    /* SSR / первый рендер: reduce может быть null — ждём */
+    if (reduce === null) return;
+    if (reduce) return; // пользователь просил меньше анимаций
 
-    return () => mm.revert();
-  }, [ref, strength]);
+    /* Только устройства с настоящим курсором */
+    const fine =
+      typeof window !== "undefined" &&
+      window.matchMedia?.("(hover: hover) and (pointer: fine)").matches;
+    if (!fine) return;
+
+    /* ── Создаём быстрые сеттеры ──────────────────────────── */
+    const hasQuickTo = typeof gsap.quickTo === "function";
+
+    /* Fallback: если quickTo нет (старый GSAP) — используем gsap.to */
+    const xTo = hasQuickTo
+      ? gsap.quickTo(el, "x", { duration: 0.45, ease: "power3.out" })
+      : (v: number) =>
+          gsap.to(el, { x: v, duration: 0.45, ease: "power3.out" });
+    const yTo = hasQuickTo
+      ? gsap.quickTo(el, "y", { duration: 0.45, ease: "power3.out" })
+      : (v: number) =>
+          gsap.to(el, { y: v, duration: 0.45, ease: "power3.out" });
+    const sTo = hasQuickTo
+      ? gsap.quickTo(el, "scale", { duration: 0.4, ease: "power3.out" })
+      : (v: number) =>
+          gsap.to(el, { scale: v, duration: 0.4, ease: "power3.out" });
+
+    /* Tilt — только если включён (иначе не тратим ресурсы) */
+    const rxTo =
+      tilt > 0
+        ? hasQuickTo
+          ? gsap.quickTo(el, "rotationX", {
+              duration: 0.5,
+              ease: "power3.out",
+            })
+          : (v: number) =>
+              gsap.to(el, {
+                rotationX: v,
+                duration: 0.5,
+                ease: "power3.out",
+              })
+        : null;
+    const ryTo =
+      tilt > 0
+        ? hasQuickTo
+          ? gsap.quickTo(el, "rotationY", {
+              duration: 0.5,
+              ease: "power3.out",
+            })
+          : (v: number) =>
+              gsap.to(el, {
+                rotationY: v,
+                duration: 0.5,
+                ease: "power3.out",
+              })
+        : null;
+
+    let inside = false;
+
+    const reset = () => {
+      xTo(0);
+      yTo(0);
+      sTo(1);
+      rxTo?.(0);
+      ryTo?.(0);
+      if (inside) {
+        inside = false;
+        onLeave?.();
+      }
+    };
+
+    const onMove = (e: PointerEvent) => {
+      /* Тип pointer — только мышь/перо, пальцы не считаем */
+      if (e.pointerType === "touch") return;
+
+      const r = el.getBoundingClientRect();
+      const cx = r.left + r.width / 2;
+      const cy = r.top + r.height / 2;
+      const dx = e.clientX - cx;
+      const dy = e.clientY - cy;
+      const dist = Math.hypot(dx, dy);
+
+      /* Enter / leave события (для колбэков) */
+      const nowInside = dist <= radius;
+      if (nowInside && !inside) {
+        inside = true;
+        onEnter?.();
+      } else if (!nowInside && inside) {
+        inside = false;
+        onLeave?.();
+      }
+
+      if (dist > radius) {
+        xTo(0);
+        yTo(0);
+        sTo(1);
+        rxTo?.(0);
+        ryTo?.(0);
+        return;
+      }
+
+      const k = 1 - dist / radius; // 1 в центре, 0 на границе
+      xTo(dx * strength * k);
+      yTo(dy * strength * k);
+      sTo(1 + (scale - 1) * k);
+
+      if (rxTo && ryTo && tilt > 0) {
+        /* Нормализуем в -1..1 и умножаем на tilt */
+        const nx = Math.max(-1, Math.min(1, dx / (r.width / 2)));
+        const ny = Math.max(-1, Math.min(1, dy / (r.height / 2)));
+        ryTo(nx * tilt);
+        rxTo(-ny * tilt);
+      }
+    };
+
+    const onPointerLeave = () => reset();
+    const onWindowBlur = () => reset();
+
+    /* ── Навешиваем listeners ────────────────────────────── */
+    const attach = () => {
+      /* will-change только пока магнит активен */
+      el.style.willChange = "transform";
+      if (useWindowMove) {
+        window.addEventListener("pointermove", onMove, { passive: true });
+        window.addEventListener("blur", onWindowBlur);
+        el.addEventListener("pointerleave", onPointerLeave);
+        el.addEventListener("pointercancel", onPointerLeave);
+      } else {
+        el.addEventListener("pointermove", onMove, { passive: true });
+        el.addEventListener("pointerleave", onPointerLeave);
+        el.addEventListener("pointercancel", onPointerLeave);
+      }
+    };
+
+    const detach = () => {
+      if (useWindowMove) {
+        window.removeEventListener("pointermove", onMove);
+        window.removeEventListener("blur", onWindowBlur);
+        el.removeEventListener("pointerleave", onPointerLeave);
+        el.removeEventListener("pointercancel", onPointerLeave);
+      } else {
+        el.removeEventListener("pointermove", onMove);
+        el.removeEventListener("pointerleave", onPointerLeave);
+        el.removeEventListener("pointercancel", onPointerLeave);
+      }
+      el.style.willChange = "";
+    };
+
+    /* ── Экономим ресурсы: активен только во вьюпорте ────── */
+    let io: IntersectionObserver | null = null;
+    if (typeof IntersectionObserver !== "undefined") {
+      io = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) attach();
+            else detach();
+          }
+        },
+        { rootMargin: "80px" }, // чуть заранее, чтобы успеть подготовиться
+      );
+      io.observe(el);
+    } else {
+      attach();
+    }
+
+    /* ── Cleanup ─────────────────────────────────────────── */
+    return () => {
+      io?.disconnect();
+      detach();
+      /* Сбрасываем только то, что мы навесили — не ломаем чужие transform */
+      gsap.killTweensOf(el);
+      gsap.set(el, {
+        x: 0,
+        y: 0,
+        scale: 1,
+        rotationX: 0,
+        rotationY: 0,
+      });
+    };
+  }, [
+    strength,
+    radius,
+    scale,
+    tilt,
+    useWindowMove,
+    disabled,
+    reduce,
+    onEnter,
+    onLeave,
+  ]);
+
+  return ref;
 }
+
+export default useMagnetic;

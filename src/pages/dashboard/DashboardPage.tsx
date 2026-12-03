@@ -7,33 +7,45 @@ import { StatsAndRatingCard } from "../../features/dashboard/components/StatsAnd
 import { ActiveHomeworkCard } from "../../features/dashboard/components/ActiveHomeworkCard";
 import { UpcomingLessonCard } from "../../features/dashboard/components/right-panel/UpcomingLessonCard";
 import { GroupLeadersCard } from "../../features/dashboard/components/right-panel/GroupLeadersCard";
-import { CoinsProgressCard } from "../../features/dashboard/components/right-panel/CoinsProgressCard";
 import { useDashboardData } from "../../features/dashboard/models/dashboard.queries";
 
+function lazyWithFallback<T extends Record<string, any>>(
+  factory: () => Promise<T>,
+  named: keyof T,
+) {
+  return lazy(() =>
+    factory().then((m) => {
+      const comp = (m as any).default ?? (m as any)[named];
+      if (!comp) {
+        // Явная ошибка, чтобы сразу видеть, какой модуль кривой
+        throw new Error(
+          `[lazy] Module does not export "${String(named)}" nor a default component`,
+        );
+      }
+      return { default: comp };
+    }),
+  );
+}
+
 // Тяжелые компоненты ниже сгиба — грузим отдельными чанками
-const LibrarySection = lazy(() =>
-  import("../../features/dashboard/components/LibrarySection").then((m) => ({
-    default: m.LibrarySection,
-  })),
+const LibrarySection = lazyWithFallback(
+  () => import("../../features/dashboard/components/LibrarySection"),
+  "LibrarySection",
 );
-const ServicesCarousel = lazy(() =>
-  import("../../features/dashboard/components/ServicesCarousel").then((m) => ({
-    default: m.ServicesCarousel,
-  })),
+
+const ServicesCarousel = lazyWithFallback(
+  () => import("../../features/dashboard/components/ServicesCarousel"),
+  "ServicesCarousel",
 );
-const WeeklyActivityChart = lazy(() =>
-  import("../../features/dashboard/components/WeeklyActivityChart").then(
-    (m) => ({
-      default: m.WeeklyActivityChart,
-    }),
-  ),
+
+const WeeklyActivityChart = lazyWithFallback(
+  () => import("../../features/dashboard/components/WeeklyActivityChart"),
+  "WeeklyActivityChart",
 );
-const MiniGamesList = lazy(() =>
-  import("../../features/dashboard/components/right-panel/MiniGamesList").then(
-    (m) => ({
-      default: m.MiniGamesList,
-    }),
-  ),
+
+const MiniGamesList = lazyWithFallback(
+  () => import("../../features/dashboard/components/right-panel/MiniGamesList"),
+  "MiniGamesList",
 );
 
 function SkeletonBlock({ className }: { className: string }) {
@@ -151,11 +163,9 @@ export default function DashboardPage() {
         </div>
 
         {/* ================= ПРАВАЯ КОЛОНКА ================= */}
-        {/* ================= ПРАВАЯ КОЛОНКА ================= */}
         <div className="flex flex-col gap-4 lg:gap-6 min-w-0 lg:sticky lg:top-0">
           {upcomingLesson && <UpcomingLessonCard lesson={upcomingLesson} />}
           <GroupLeadersCard leaders={groupLeaders} />
-          {coinProgress && <CoinsProgressCard coinData={coinProgress} />}
           <Suspense fallback={<SkeletonBlock className="h-[14rem]" />}>
             <MiniGamesList games={miniGames} maxHeight="none" />
           </Suspense>

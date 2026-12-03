@@ -5,7 +5,28 @@ import { DashboardLayout } from "../layouts/DashboardLayout";
 import NotFound from "../../features/dashboard/NotFound";
 import NotASd from "../../features/dashboard/NotASd";
 
-const DashboardPage = lazy(() => import("../../pages/dashboard/DashboardPage"));
+// Хелпер: берёт default, если он есть, иначе — named export по имени.
+// Если модуль не отдал ни то, ни другое — падает осмысленной ошибкой
+// вместо загадочного "Lazy element type must resolve to a class or function".
+function lazyPage(factory: () => Promise<Record<string, any>>, named: string) {
+  return lazy(() =>
+    factory().then((m) => {
+      const comp = (m as any).default ?? (m as any)[named];
+      if (!comp) {
+        throw new Error(
+          `[lazy] Module does not export "${named}" nor a default component. ` +
+            `Check the path and the export in the source file.`,
+        );
+      }
+      return { default: comp };
+    }),
+  );
+}
+
+const DashboardPage = lazyPage(
+  () => import("../../pages/dashboard/DashboardPage"),
+  "DashboardPage",
+);
 
 export function AppRouter() {
   return (

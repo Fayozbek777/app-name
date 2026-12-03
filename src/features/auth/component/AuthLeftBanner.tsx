@@ -2,8 +2,6 @@ import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { gsap } from "gsap";
 
-import { CustomCursor } from "../../../shared/ui/CostumCursor";
-
 const TAGS = [
   "Frontend",
   "Backend",
@@ -147,8 +145,6 @@ export function AuthLeftBanner() {
       ref={rootRef}
       className="relative flex h-full min-h-[36rem] w-full flex-col justify-between overflow-hidden p-[clamp(1.5rem,3.2vw,3.5rem)] text-white"
     >
-      <CustomCursor />
-
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0 overflow-hidden"

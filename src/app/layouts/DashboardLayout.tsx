@@ -1,19 +1,12 @@
-import { useEffect, useCallback, useRef, lazy, Suspense } from "react";
+import { useEffect, useCallback, useRef } from "react";
 import { Outlet, useLocation } from "react-router-dom";
 import { Toaster } from "sonner";
 import { Sidebar } from "../../widgets/sidebar/Sidebar";
 import { Header } from "../../widgets/header/Header";
 import { useSidebarStore } from "../../store/sidebar/useSidebarStore";
 
-const CustomCursor = lazy(() =>
-  import("../../shared/ui/CostumCursor").then((m) => ({
-    default: m.CustomCursor,
-  })),
-);
-
-const isPointerDevice =
-  typeof window !== "undefined" &&
-  window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+// Хелпер: берёт default, если он есть, иначе — named export по имени.
+// Защищает от "Lazy element type must resolve to a class or function".
 
 export function DashboardLayout() {
   const {
@@ -58,15 +51,8 @@ export function DashboardLayout() {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [handleKeyDown]);
 
-  // Скролл вверх при смене маршрута
   return (
     <div className="pdp-app-bg relative h-dvh w-screen flex overflow-hidden text-[var(--foreground)]">
-      {isPointerDevice && (
-        <Suspense fallback={null}>
-          <CustomCursor />
-        </Suspense>
-      )}
-
       {/* Статичный фон */}
       <div
         aria-hidden="true"

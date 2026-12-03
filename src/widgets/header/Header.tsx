@@ -1,4 +1,4 @@
-import { Menu, Search, Bell, Mail, User } from "lucide-react";
+import { Menu, Search, Bell, User } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { LanguageSwitcher } from "../../shared/ui/LanguageSwitcher";
 import { ThemeToggle } from "../../shared/ui/Theme/ThemeToggle";
@@ -50,13 +50,6 @@ export function Header({ onOpenMobileMenu, isMobileOpen }: HeaderProps) {
           aria-label={t("common.notifications", "Уведомления")}
         >
           <Bell className="h-4 w-4" />
-        </button>
-        <button
-          type="button"
-          className="hidden sm:flex p-2 rounded-xl border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors cursor-pointer"
-          aria-label={t("common.messages", "Сообщения")}
-        >
-          <Mail className="h-4 w-4" />
         </button>
         <button
           type="button"

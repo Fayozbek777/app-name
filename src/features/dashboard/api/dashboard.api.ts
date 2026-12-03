@@ -22,7 +22,7 @@ export const dashboardApi = {
       upcomingLesson: {
         id: "1",
         title: "React · State management",
-        teacherName: "Sardor Mirzayev",
+        teacherName: "Azizekbek Karimov",
         dateText: "28-oktabr · 16:00",
       },
       groupLeaders: [
