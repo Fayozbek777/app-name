@@ -1,7 +1,7 @@
 // hooks/useMagnetic.ts
 import { useEffect, useRef, type RefObject } from "react";
 import { gsap } from "gsap";
-import { useReducedMotion } from "./useReducerMotion";
+import { useReducedMotion } from "./useReducedMotion";
 
 type Options = {
   /** 0..1 — доля смещения (по умолчанию 0.35) */
@@ -57,9 +57,6 @@ export function useMagnetic<T extends HTMLElement = HTMLButtonElement>(
   useEffect(() => {
     const el = ref.current;
     if (!el || disabled) return;
-
-    /* SSR / первый рендер: reduce может быть null — ждём */
-    if (reduce === null) return;
     if (reduce) return; // пользователь просил меньше анимаций
 
     /* Только устройства с настоящим курсором */
@@ -68,52 +65,38 @@ export function useMagnetic<T extends HTMLElement = HTMLButtonElement>(
       window.matchMedia?.("(hover: hover) and (pointer: fine)").matches;
     if (!fine) return;
 
-    /* ── Создаём быстрые сеттеры ──────────────────────────── */
+    /* ── Быстрые сеттеры ─────────────────────────────────── */
     const hasQuickTo = typeof gsap.quickTo === "function";
 
-    /* Fallback: если quickTo нет (старый GSAP) — используем gsap.to */
-    const xTo = hasQuickTo
-      ? gsap.quickTo(el, "x", { duration: 0.45, ease: "power3.out" })
-      : (v: number) =>
-          gsap.to(el, { x: v, duration: 0.45, ease: "power3.out" });
-    const yTo = hasQuickTo
-      ? gsap.quickTo(el, "y", { duration: 0.45, ease: "power3.out" })
-      : (v: number) =>
-          gsap.to(el, { y: v, duration: 0.45, ease: "power3.out" });
-    const sTo = hasQuickTo
-      ? gsap.quickTo(el, "scale", { duration: 0.4, ease: "power3.out" })
-      : (v: number) =>
-          gsap.to(el, { scale: v, duration: 0.4, ease: "power3.out" });
+    /**
+     * Тип сеттера: принимает число и (опционально) объект vars.
+     * `gsap.quickTo` возвращает именно `(value: number, start?: object) => gsap.core.Tween`.
+     * Fallback-обёртка через `gsap.to` приводится к той же сигнатуре.
+     */
+    type Setter = (value: number) => void;
+
+    const makeSetter = (prop: string, duration: number): Setter => {
+      if (hasQuickTo) {
+        const quick = gsap.quickTo(el, prop, {
+          duration,
+          ease: "power3.out",
+        });
+        return (v: number) => {
+          quick(v);
+        };
+      }
+      return (v: number) => {
+        gsap.to(el, { [prop]: v, duration, ease: "power3.out" });
+      };
+    };
+
+    const xTo = makeSetter("x", 0.45);
+    const yTo = makeSetter("y", 0.45);
+    const sTo = makeSetter("scale", 0.4);
 
     /* Tilt — только если включён (иначе не тратим ресурсы) */
-    const rxTo =
-      tilt > 0
-        ? hasQuickTo
-          ? gsap.quickTo(el, "rotationX", {
-              duration: 0.5,
-              ease: "power3.out",
-            })
-          : (v: number) =>
-              gsap.to(el, {
-                rotationX: v,
-                duration: 0.5,
-                ease: "power3.out",
-              })
-        : null;
-    const ryTo =
-      tilt > 0
-        ? hasQuickTo
-          ? gsap.quickTo(el, "rotationY", {
-              duration: 0.5,
-              ease: "power3.out",
-            })
-          : (v: number) =>
-              gsap.to(el, {
-                rotationY: v,
-                duration: 0.5,
-                ease: "power3.out",
-              })
-        : null;
+    const rxTo = tilt > 0 ? makeSetter("rotationX", 0.5) : null;
+    const ryTo = tilt > 0 ? makeSetter("rotationY", 0.5) : null;
 
     let inside = false;
 

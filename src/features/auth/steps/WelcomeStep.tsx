@@ -19,7 +19,6 @@ import {
 import { Counter } from "../../../shared/ui/Counter";
 import { LegalModal, type LegalTab } from "../../../shared/ui/LegalModal";
 import { Toaster, toast } from "../../../shared/ui/Toast";
-import { useMagnetic } from "../../../shared/hooks/ui/useMagnetic";
 import { useReducedMotion } from "../../../shared/hooks/ui/useReducerMotion";
 
 interface Props {
@@ -133,8 +132,6 @@ export function WelcomeStep({ onGetStarted, onLogin }: Props) {
     open: false,
     tab: "terms",
   });
-
-  useMagnetic(primaryRef, 0.16);
 
   const FEATURES: Feature[] = [
     {

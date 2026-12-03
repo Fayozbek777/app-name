@@ -1,4 +1,4 @@
-import { type ReactNode, type PointerEvent } from "react";
+import { type ReactNode, type PointerEvent, memo } from "react";
 import {
   motion,
   useMotionTemplate,
@@ -124,7 +124,11 @@ function Equalizer({ reduce }: { reduce: boolean }) {
 
 /* ───────────────────────── Section ───────────────────────── */
 
-export function LibrarySection({ items }: { items?: LibraryItem[] }) {
+export interface LibrarySectionProps {
+  items: LibraryItem[];
+}
+
+function LibrarySectionBase({ items }: LibrarySectionProps) {
   const reduce = useReducedMotion() ?? false;
   const list = safeArray(items);
   const [podcast, video, book] = list;
@@ -347,3 +351,9 @@ export function LibrarySection({ items }: { items?: LibraryItem[] }) {
     </section>
   );
 }
+
+export const LibrarySection = memo(
+  LibrarySectionBase,
+) as React.MemoExoticComponent<
+  (props: LibrarySectionProps) => React.ReactElement | null
+>;

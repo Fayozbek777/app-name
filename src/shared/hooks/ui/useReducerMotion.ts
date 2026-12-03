@@ -3,6 +3,12 @@ import { useEffect, useState } from "react";
 
 const QUERY = "(prefers-reduced-motion: reduce)";
 
+/** Legacy-подпись Safari < 14 / старых WebView. */
+type LegacyMediaQueryList = MediaQueryList & {
+  addListener?: (listener: (e: MediaQueryListEvent) => void) => void;
+  removeListener?: (listener: (e: MediaQueryListEvent) => void) => void;
+};
+
 /**
  * SSR-safe флаг «пользователь просил уменьшить анимации».
  *
@@ -24,13 +30,13 @@ export function useReducedMotion(): boolean {
     if (typeof window === "undefined") return;
     if (typeof window.matchMedia !== "function") return;
 
-    const mq = window.matchMedia(QUERY);
+    const mq = window.matchMedia(QUERY) as LegacyMediaQueryList;
 
     /* На случай, если начальное значение «протухло» между SSR и hydration */
     setReduced(mq.matches);
 
-    const onChange = (e: MediaQueryListEvent | MediaQueryList) => {
-      setReduced("matches" in e ? e.matches : mq.matches);
+    const onChange = (e: MediaQueryListEvent) => {
+      setReduced(e.matches);
     };
 
     /* Современные браузеры */
@@ -40,12 +46,15 @@ export function useReducedMotion(): boolean {
     }
 
     /* Legacy Safari < 14 / старые WebView */
-    // @ts-expect-error — deprecated API, но всё ещё живёт в старых WebView
-    mq.addListener(onChange);
-    return () => {
-      // @ts-expect-error — см. выше
-      mq.removeListener(onChange);
-    };
+    if (typeof mq.addListener === "function") {
+      mq.addListener(onChange);
+      return () => {
+        mq.removeListener?.(onChange);
+      };
+    }
+
+    /* Совсем древний/неполный API — просто нет подписки */
+    return;
   }, []);
 
   return reduced;

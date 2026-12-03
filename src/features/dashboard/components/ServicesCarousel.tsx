@@ -1,10 +1,13 @@
 import {
   ElementType,
+  memo,
   useCallback,
   useEffect,
   useRef,
   useState,
+  type MemoExoticComponent,
   type PointerEvent,
+  type ReactElement,
 } from "react";
 import {
   motion,
@@ -228,7 +231,11 @@ function ServiceCard({
 
 /* ───────────────────────── Carousel ───────────────────────── */
 
-export function ServicesCarousel({ services }: { services?: ServiceItem[] }) {
+export interface ServicesCarouselProps {
+  services: ServiceItem[];
+}
+
+function ServicesCarouselBase({ services }: ServicesCarouselProps) {
   const items = safeArray<ServiceWithImage>(services as ServiceWithImage[]);
   const reduce = useReducedMotion() ?? false;
 
@@ -371,3 +378,7 @@ export function ServicesCarousel({ services }: { services?: ServiceItem[] }) {
     </section>
   );
 }
+
+export const ServicesCarousel: MemoExoticComponent<
+  (props: ServicesCarouselProps) => ReactElement | null
+> = memo(ServicesCarouselBase);

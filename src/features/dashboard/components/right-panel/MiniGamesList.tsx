@@ -1,4 +1,9 @@
-import { type PointerEvent } from "react";
+import {
+  memo,
+  type MemoExoticComponent,
+  type PointerEvent,
+  type ReactElement,
+} from "react";
 import {
   motion,
   useMotionTemplate,
@@ -152,13 +157,15 @@ function GameRow({
 
 /* ───────────────────────── List ───────────────────────── */
 
-export function MiniGamesList({
-  games,
-  maxHeight: _maxHeight,
-}: {
+export interface MiniGamesListProps {
   games?: MiniGame[];
   maxHeight?: string;
-}) {
+}
+
+function MiniGamesListBase({
+  games,
+  maxHeight: _maxHeight,
+}: MiniGamesListProps) {
   const items = safeArray(games);
   const reduce = useReducedMotion() ?? false;
   if (!items.length) return null;
@@ -176,3 +183,7 @@ export function MiniGamesList({
     </motion.div>
   );
 }
+
+export const MiniGamesList: MemoExoticComponent<
+  (props: MiniGamesListProps) => ReactElement | null
+> = memo(MiniGamesListBase);
