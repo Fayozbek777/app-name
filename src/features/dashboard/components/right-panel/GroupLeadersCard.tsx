@@ -11,9 +11,6 @@ interface GroupLeadersCardProps {
   maxHeight?: string;
 }
 
-/* ────────────────────────────────────────────────────────────
-   RAF-апкаунт для очков (не дёргает layout: tabular-nums + min-w)
-   ──────────────────────────────────────────────────────────── */
 function useCountUp(
   ref: React.RefObject<HTMLSpanElement | null>,
   value: number,
@@ -40,16 +37,6 @@ function useCountUp(
   }, [value, reduce, ref]);
 }
 
-/* Цвета медалей (для градиента фона) */
-const MEDAL_BG: Record<number, string> = {
-  0: "linear-gradient(155deg,color-mix(in_oklab,var(--coin)_14%,var(--card))_0%,var(--card)_60%,color-mix(in_oklab,var(--coin)_6%,var(--card))_100%)",
-  1: "linear-gradient(155deg,color-mix(in_oklab,var(--muted-foreground)_12%,var(--card))_0%,var(--card)_60%,color-mix(in_oklab,var(--muted-foreground)_4%,var(--card))_100%)",
-  2: "linear-gradient(155deg,color-mix(in_oklab,var(--warning)_12%,var(--card))_0%,var(--card)_60%,color-mix(in_oklab,var(--warning)_4%,var(--card))_100%)",
-};
-
-/* ────────────────────────────────────────────────────────────
-   Строка лидера
-   ──────────────────────────────────────────────────────────── */
 function LeaderRow({
   leader,
   index,
@@ -63,8 +50,6 @@ function LeaderRow({
   const pointsRef = useRef<HTMLSpanElement>(null);
   useCountUp(pointsRef, leader.points, reduce);
 
-  const medalBg = isTop3 ? MEDAL_BG[index] : undefined;
-
   return (
     <motion.li
       layout="position"
@@ -76,27 +61,14 @@ function LeaderRow({
         delay: 0.05 * Math.min(index, 6),
         layout: { duration: 0.35, ease: EASE },
       }}
-      whileHover={reduce ? undefined : { y: -1 }}
       aria-label={`${index + 1}-o'rin: ${leader.name} — ${leader.points} ball`}
       className="group/row relative isolate overflow-hidden
                  flex items-center gap-2.5
                  rounded-xl
                  px-[clamp(0.4rem,0.3vw+0.3rem,0.6rem)]
                  py-[clamp(0.3rem,0.2vw+0.25rem,0.45rem)]
-                 transition-[box-shadow,border-color] duration-300
-                 hover:shadow-[0_8px_18px_-14px_rgba(0,0,0,0.3)]"
-      style={{ background: medalBg }}
+                 transition-colors duration-300"
     >
-      {/* Верхний hairline для топ-3 */}
-      {isTop3 && (
-        <span
-          aria-hidden
-          className="pointer-events-none absolute inset-x-3 top-0 h-px
-                     bg-[linear-gradient(90deg,transparent,var(--live-hairline,color-mix(in_oklab,var(--primary)_45%,transparent)),transparent)]
-                     opacity-60"
-        />
-      )}
-
       {/* Медальон */}
       <span
         aria-hidden
@@ -105,19 +77,15 @@ function LeaderRow({
           "size-[clamp(1.5rem,0.9vw+1rem,1.85rem)]",
           "rounded-full",
           "text-[0.65rem] font-bold tabular-nums",
-          // цвет
           index === 0
-            ? "bg-[var(--coin)] text-black shadow-[0_4px_10px_-6px_rgba(250,204,21,0.7)]"
+            ? "bg-[var(--pdp-medal-1-bg)] text-[var(--pdp-medal-1-fg)]"
             : index === 1
-              ? "bg-[var(--muted-foreground)] text-[var(--card)]"
+              ? "bg-[var(--pdp-medal-2-bg)] text-[var(--pdp-medal-2-fg)]"
               : index === 2
-                ? "bg-[var(--warning)] text-black shadow-[0_4px_10px_-6px_rgba(245,158,11,0.6)]"
-                : "bg-[var(--muted)] text-[var(--muted-foreground)]",
-          "transition-transform duration-300",
-          "group-hover/row:scale-105",
+                ? "bg-[var(--pdp-medal-3-bg)] text-[var(--pdp-medal-3-fg)]"
+                : "bg-[var(--pdp-medal-rest-bg)] text-[var(--pdp-medal-rest-fg)]",
         ].join(" ")}
       >
-        {/* Корона/медаль/цифра */}
         {index === 0 ? (
           <motion.span
             animate={
@@ -138,25 +106,19 @@ function LeaderRow({
           <span>{index + 1}</span>
         )}
 
-        {/* Пульс-ring для первого места */}
+        {/* Пульс-ring только для 1-го места — тёмное золото */}
         {index === 0 && !reduce && (
           <span
             aria-hidden
             className="pointer-events-none absolute inset-0 rounded-full
-                       ring-2 ring-[var(--coin)] opacity-40
+                       ring-2 ring-[var(--pdp-medal-1-bg)] opacity-40
                        animate-[pdp-leader-ring_3s_ease-out_infinite]"
           />
         )}
       </span>
 
       {/* Имя */}
-      <span
-        className="min-w-0 flex-1
-                   text-[clamp(0.72rem,0.4vw+0.6rem,0.85rem)]
-                   font-semibold text-[var(--foreground)] truncate
-                   transition-colors duration-200
-                   group-hover/row:text-[var(--primary)]"
-      >
+      <span className="min-w-0 flex-1 text-[clamp(0.72rem,0.4vw+0.6rem,0.85rem)] font-semibold text-[var(--pdp-lib-fg)] truncate">
         {leader.name}
       </span>
 
@@ -167,14 +129,14 @@ function LeaderRow({
           "text-[clamp(0.68rem,0.4vw+0.55rem,0.8rem)]",
           "min-w-[3ch]",
           isTop3
-            ? "font-bold text-[var(--foreground)]"
-            : "font-semibold text-[var(--muted-foreground)]",
+            ? "font-bold text-[var(--pdp-lib-fg)]"
+            : "font-semibold text-[var(--pdp-lib-fg-muted)]",
         ].join(" ")}
       >
         <span ref={pointsRef}>0</span>
         {isTop3 && (
           <Trophy
-            className="inline-block ml-1 size-3 text-[var(--coin)] align-[-1px]"
+            className="inline-block ml-1 size-3 text-[var(--pdp-stat-coin)] align-[-1px]"
             aria-hidden
           />
         )}
@@ -183,9 +145,6 @@ function LeaderRow({
   );
 }
 
-/* ────────────────────────────────────────────────────────────
-   Компонент
-   ──────────────────────────────────────────────────────────── */
 export const GroupLeadersCard = memo(function GroupLeadersCard({
   leaders,
 }: GroupLeadersCardProps) {
@@ -199,43 +158,28 @@ export const GroupLeadersCard = memo(function GroupLeadersCard({
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, ease: EASE }}
       aria-labelledby="group-leaders-heading"
-      className="group/surface relative isolate overflow-hidden
-                 bg-[linear-gradient(155deg,var(--card)_0%,var(--card)_60%,color-mix(in_oklab,var(--primary)_4%,var(--card))_100%)]
-                 text-[var(--card-foreground)]
-                 border border-[var(--border)] rounded-2xl
+      className="relative isolate overflow-hidden
+                 bg-[var(--pdp-card-bg)] text-[var(--pdp-lib-fg)]
+                 border border-[var(--pdp-card-border)] rounded-2xl
                  p-[clamp(0.8rem,0.6vw+0.5rem,1.05rem)]
-                 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]
                  transition-[border-color,box-shadow] duration-300
-                 hover:border-[color-mix(in_oklab,var(--primary)_25%,var(--border))]
-                 hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.06),0_16px_30px_-22px_rgba(0,0,0,0.3)]"
+                 hover:border-[var(--pdp-card-hover-br)]
+                 hover:shadow-[var(--pdp-card-hover-sh)]"
     >
-      {/* Живые слои */}
-      <span
-        aria-hidden
-        className="pdp-live-glow absolute inset-0 -z-10 opacity-50"
-      />
-      <span
-        aria-hidden
-        className="pointer-events-none absolute inset-x-4 top-0 h-px
-                   bg-[linear-gradient(90deg,transparent,var(--live-hairline,color-mix(in_oklab,var(--primary)_55%,transparent)),transparent)]
-                   opacity-70"
-      />
-      <span aria-hidden className="pdp-spark" />
-
       {/* Заголовок + счётчик */}
       <div className="flex items-center justify-between gap-2 mb-3">
         <h3
           id="group-leaders-heading"
-          className="font-heading font-extrabold text-[var(--foreground)]
+          className="font-heading font-extrabold text-[var(--pdp-lib-fg)]
                      text-[clamp(0.88rem,0.5vw+0.72rem,1.02rem)] tracking-tight"
         >
           Guruh yetakchilari
         </h3>
         <span
           className="text-[0.66rem] tabular-nums
-                     text-[var(--primary)]
-                     bg-[color-mix(in_oklab,var(--primary)_10%,transparent)]
-                     ring-1 ring-inset ring-[color-mix(in_oklab,var(--primary)_28%,transparent)]
+                     text-[var(--pdp-lib-accent-fg)]
+                     bg-[var(--pdp-lib-accent-soft)]
+                     ring-1 ring-inset ring-[var(--pdp-card-border)]
                      px-2 py-[0.15rem] rounded-full
                      font-semibold whitespace-nowrap"
         >
@@ -243,7 +187,6 @@ export const GroupLeadersCard = memo(function GroupLeadersCard({
         </span>
       </div>
 
-      {/* Список (упорядоченный!) */}
       <ol className="space-y-[clamp(6px,0.5vw,10px)]">
         {items.map((leader, i) => (
           <LeaderRow
@@ -258,5 +201,4 @@ export const GroupLeadersCard = memo(function GroupLeadersCard({
   );
 });
 
-/* 👇 default-экспорт для случаев React.lazy */
 export default GroupLeadersCard;

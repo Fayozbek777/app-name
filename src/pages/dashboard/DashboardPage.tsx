@@ -6,16 +6,9 @@ import { StudentWelcomeHeader } from "../../features/dashboard/components/Studen
 import { StatsAndRatingCard } from "../../features/dashboard/components/StatsAndRatingCard";
 import { ActiveHomeworkCard } from "../../features/dashboard/components/ActiveHomeworkCard";
 import { UpcomingLessonCard } from "../../features/dashboard/components/right-panel/UpcomingLessonCard";
-import { GroupLeadersCard } from "../../features/dashboard/components/right-panel/GroupLeadersCard";
 import { useDashboardData } from "../../features/dashboard/models/dashboard.queries";
+import { GroupLeadersCard } from "../../features/dashboard/components/right-panel/GroupLeadersCard";
 
-/**
- * Ленивая загрузка модуля, который экспортирует либо `default`,
- * либо named-компонент с именем `named`.
- *
- * Возвращает `LazyExoticComponent<ComponentType<P>>` — TS сохраняет пропсы,
- * поэтому `<LibrarySection items={...} />` проходит проверку типов.
- */
 function lazyWithFallback<P extends object>(
   factory: () => Promise<Record<string, unknown>>,
   named: string,

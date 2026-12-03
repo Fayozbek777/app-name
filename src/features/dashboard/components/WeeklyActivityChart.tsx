@@ -89,24 +89,24 @@ function WeeklyActivityChartBase({ data }: WeeklyActivityChartProps) {
       role="img"
       aria-label={ariaLabel}
       className="group/surface relative isolate overflow-hidden
-                 bg-[var(--card)]
-                 text-[var(--card-foreground)]
-                 border border-[var(--border)] rounded-2xl
+                 bg-[var(--pdp-card-bg)]
+                 text-[var(--pdp-lib-fg)]
+                 border border-[var(--pdp-card-border)] rounded-2xl
                  p-[clamp(0.75rem,0.6vw+0.5rem,1.1rem)]
                  shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]
                  transition-[border-color,box-shadow] duration-300
-                 hover:border-[color-mix(in_oklab,var(--primary)_28%,var(--border))]
-                 hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.06),0_18px_36px_-24px_rgba(0,181,51,0.35),0_10px_22px_-18px_rgba(0,0,0,0.3)]"
+                 hover:border-[var(--pdp-card-hover-br)]
+                 hover:shadow-[var(--pdp-card-hover-sh)]"
     >
       <span
         aria-hidden
-        className="pdp-live-glow absolute inset-0 -z-10 opacity-60"
+        className="pdp-live-glow absolute inset-0 -z-10 opacity-40"
       />
       <span
         aria-hidden
         className="pointer-events-none absolute inset-x-4 top-0 h-px
-                   bg-[linear-gradient(90deg,transparent,var(--live-hairline,color-mix(in_oklab,var(--primary)_55%,transparent)),transparent)]
-                   opacity-70"
+                   bg-[linear-gradient(90deg,transparent,var(--pdp-lib-accent-fg),transparent)]
+                   opacity-40"
       />
       <span aria-hidden className="pdp-spark" />
 
@@ -114,12 +114,12 @@ function WeeklyActivityChartBase({ data }: WeeklyActivityChartProps) {
       <div className="flex items-start justify-between gap-3 mb-3">
         <div className="min-w-0">
           <h3
-            className="font-heading font-extrabold text-[var(--foreground)]
+            className="font-heading font-extrabold text-[var(--pdp-lib-fg)]
                          text-[clamp(0.9rem,0.5vw+0.75rem,1.05rem)] tracking-tight"
           >
             Haftalik faollik
           </h3>
-          <p className="text-[0.68rem] uppercase tracking-[0.06em] text-[var(--muted-foreground)] mt-0.5">
+          <p className="text-[0.68rem] uppercase tracking-[0.06em] text-[var(--pdp-lib-fg-muted)] mt-0.5">
             Jami o&apos;qish vaqti
           </p>
         </div>
@@ -129,9 +129,10 @@ function WeeklyActivityChartBase({ data }: WeeklyActivityChartProps) {
           animate={{ opacity: 1, scale: 1, y: 0 }}
           transition={{ duration: 0.35, ease: EASE }}
           className="shrink-0 rounded-full px-[clamp(0.5rem,0.3vw+0.4rem,0.7rem)] py-[0.2rem]
-                     bg-[color-mix(in_oklab,var(--primary)_12%,transparent)]
-                     ring-1 ring-inset ring-[color-mix(in_oklab,var(--primary)_30%,transparent)]
-                     text-[var(--primary)] text-[0.66rem] font-bold tabular-nums whitespace-nowrap"
+                     bg-[var(--pdp-lib-accent-soft)]
+                     ring-1 ring-inset ring-[var(--pdp-card-border)]
+                     text-[var(--pdp-lib-accent-fg)]
+                     text-[0.66rem] font-bold tabular-nums whitespace-nowrap"
         >
           {formatTotalHours(totalHours)}
         </motion.span>
@@ -150,7 +151,7 @@ function WeeklyActivityChartBase({ data }: WeeklyActivityChartProps) {
           {[0, 1, 2, 3].map((k) => (
             <span
               key={k}
-              className="h-px w-full bg-[var(--border)] opacity-[0.35]"
+              className="h-px w-full bg-[var(--pdp-card-border)] opacity-40"
             />
           ))}
         </div>
@@ -165,7 +166,7 @@ function WeeklyActivityChartBase({ data }: WeeklyActivityChartProps) {
               key={item.day}
               className="relative flex flex-col items-center gap-1.5 flex-1 min-w-0 justify-end h-full group/bar"
             >
-              {/* Тултип */}
+              {/* Тултип (по hover — информирующий, без «прыжка») */}
               <span
                 role="tooltip"
                 className="pointer-events-none absolute -top-1 left-1/2 -translate-x-1/2
@@ -175,7 +176,7 @@ function WeeklyActivityChartBase({ data }: WeeklyActivityChartProps) {
                            transition-[opacity,transform] duration-200
                            hidden [@media(hover:hover)]:inline-flex
                            rounded-md px-1.5 py-0.5 text-[0.6rem] font-semibold
-                           bg-[var(--foreground)] text-[var(--card)]
+                           bg-[var(--pdp-lib-fg)] text-[var(--pdp-card-bg)]
                            whitespace-nowrap tabular-nums
                            shadow-[0_6px_14px_-8px_rgba(0,0,0,0.5)] z-10"
               >
@@ -184,13 +185,13 @@ function WeeklyActivityChartBase({ data }: WeeklyActivityChartProps) {
 
               {/* Бар */}
               <div className="relative w-full h-full flex items-end">
-                {/* Ореол «сегодня» */}
+                {/* Ореол «сегодня» — тёмно-зелёный */}
                 {isToday && !reduce && (
                   <span
                     aria-hidden
                     className="pointer-events-none absolute inset-x-0 bottom-0
                                h-full rounded-t-[6px]
-                               bg-[var(--primary)] opacity-[0.18] blur-md
+                               bg-[var(--pdp-lib-accent)] opacity-[0.35] blur-md
                                animate-[pdp-bar-breathe_3.2s_ease-in-out_infinite]"
                   />
                 )}
@@ -200,43 +201,36 @@ function WeeklyActivityChartBase({ data }: WeeklyActivityChartProps) {
                   aria-label={`${item.day}: ${formatTotalHours(item.hours)}`}
                   className={[
                     "relative w-full rounded-t-[6px] origin-bottom",
-                    "transition-[box-shadow,filter] duration-300",
-                    "hover:brightness-110",
-                    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--card)]",
-                    // 👇 Ключевой фикс: разные градиенты для светлой/тёмной темы
-                    // чтобы бары были «сочными», а не мутными прямоугольниками
+                    "transition-[box-shadow] duration-300",
+                    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--pdp-lib-accent-fg)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--pdp-card-bg)]",
+                    // 🎨 Тёмно-зелёные градиенты (light/dark)
                     isToday
-                      ? // «Сегодня» — яркий насыщенный зелёный
-                        "bg-[linear-gradient(180deg,#00e83e_0%,#00b533_60%,#008f28_100%)] shadow-[0_8px_18px_-10px_rgba(0,181,51,0.65)]"
-                      : // Остальные — приглушённый зелёный с явным градиентом
-                        "bg-[linear-gradient(180deg,rgba(0,181,51,0.55)_0%,rgba(0,181,51,0.25)_100%)] dark:bg-[linear-gradient(180deg,rgba(0,181,51,0.45)_0%,rgba(0,181,51,0.12)_100%)] hover:shadow-[0_8px_18px_-12px_rgba(0,181,51,0.5)]",
+                      ? // «Сегодня» — чуть ярче, но всё в тёмно-зелёной гамме
+                        "bg-[linear-gradient(180deg,var(--pdp-bar-today-from)_0%,var(--pdp-bar-today-to)_100%)] shadow-[0_8px_18px_-10px_rgba(0,60,30,0.45)]"
+                      : // Остальные — приглушённый тёмно-зелёный
+                        "bg-[linear-gradient(180deg,var(--pdp-bar-from)_0%,var(--pdp-bar-to)_100%)]",
                   ].join(" ")}
                   style={{ height: `${heightPercent}%` }}
                   initial={reduce ? false : { scaleY: 0 }}
                   animate={{ scaleY: 1 }}
-                  whileHover={
-                    reduce ? undefined : { scaleY: 1.02, scaleX: 1.04, y: -1 }
-                  }
                   transition={{
                     scaleY: { duration: 0.55, ease: EASE, delay: 0.055 * i },
-                    scaleX: { duration: 0.2, ease: EASE },
-                    y: { duration: 0.2, ease: EASE },
                   }}
                 >
                   {isToday && !reduce && (
                     <span
                       aria-hidden
                       className="pointer-events-none absolute inset-x-1 top-0 h-1 rounded-t-[6px]
-                                 bg-[linear-gradient(90deg,transparent,#ffffffcc,transparent)]
-                                 opacity-70"
+                                 bg-[linear-gradient(90deg,transparent,rgba(255,255,255,0.35),transparent)]
+                                 opacity-50"
                     />
                   )}
                   {isBest && !isToday && (
                     <span
                       aria-hidden
                       className="absolute -top-1.5 left-1/2 -translate-x-1/2
-                                 size-1.5 rounded-full bg-[var(--primary)]
-                                 shadow-[0_0_0_2px_var(--card),0_0_8px_var(--primary)]"
+                                 size-1.5 rounded-full bg-[var(--pdp-lib-accent-fg)]
+                                 shadow-[0_0_0_2px_var(--pdp-card-bg),0_0_8px_var(--pdp-lib-accent-fg)]"
                     />
                   )}
                 </motion.div>
@@ -247,8 +241,8 @@ function WeeklyActivityChartBase({ data }: WeeklyActivityChartProps) {
                 className={[
                   "tabular-nums transition-colors duration-200",
                   isToday
-                    ? "text-[0.66rem] font-semibold text-[var(--primary)]"
-                    : "text-[0.62rem] text-[var(--muted-foreground)] group-hover/bar:text-[var(--foreground)]",
+                    ? "text-[0.66rem] font-semibold text-[var(--pdp-lib-accent-fg)]"
+                    : "text-[0.62rem] text-[var(--pdp-lib-fg-muted)]",
                 ].join(" ")}
                 aria-hidden
               >

@@ -1,11 +1,5 @@
-import { memo, type PointerEvent } from "react";
-import {
-  motion,
-  useMotionTemplate,
-  useMotionValue,
-  useReducedMotion,
-  useSpring,
-} from "framer-motion";
+import { memo } from "react";
+import { motion, useReducedMotion } from "framer-motion";
 import { CalendarClock, CheckCircle2 } from "lucide-react";
 import { UpcomingLesson } from "../../types/dashboard.types";
 
@@ -18,86 +12,42 @@ export const UpcomingLessonCard = memo(function UpcomingLessonCard({
 }) {
   const reduce = useReducedMotion() ?? false;
 
-  /* Spotlight + лёгкий наклон */
-  const mx = useMotionValue(-300);
-  const my = useMotionValue(-300);
-  const tiltX = useMotionValue(0);
-  const tiltY = useMotionValue(0);
-  const rotateX = useSpring(tiltX, { stiffness: 220, damping: 20 });
-  const rotateY = useSpring(tiltY, { stiffness: 220, damping: 20 });
-  const spotlight = useMotionTemplate`radial-gradient(200px circle at ${mx}px ${my}px, color-mix(in srgb, var(--primary) 16%, transparent), transparent 70%)`;
-
-  const handleMove = (e: PointerEvent<HTMLDivElement>) => {
-    if (reduce || e.pointerType !== "mouse") return;
-    const r = e.currentTarget.getBoundingClientRect();
-    const x = e.clientX - r.left;
-    const y = e.clientY - r.top;
-    mx.set(x);
-    my.set(y);
-    tiltY.set((x / r.width - 0.5) * 5);
-    tiltX.set(-(y / r.height - 0.5) * 5);
-  };
-  const handleLeave = () => {
-    mx.set(-300);
-    my.set(-300);
-    tiltX.set(0);
-    tiltY.set(0);
-  };
-
   return (
     <motion.div
       initial={reduce ? false : { opacity: 0, y: 26, scale: 0.95 }}
       animate={{ opacity: 1, y: 0, scale: 1 }}
       transition={{ duration: 0.6, ease: EASE }}
-      whileHover={reduce ? undefined : { y: -4 }}
-      onPointerMove={handleMove}
-      onPointerLeave={handleLeave}
-      style={{ rotateX, rotateY, transformPerspective: 900 }}
-      className="relative overflow-hidden group
-                 bg-[var(--card)] text-[var(--card-foreground)]
-                 border border-[var(--border)] rounded-2xl p-4 sm:p-5
-                 hover:border-[var(--primary)]/50
-                 hover:shadow-[0_14px_32px_-14px_color-mix(in_srgb,var(--primary)_40%,transparent)]
+      className="relative overflow-hidden
+                 bg-[var(--pdp-card-bg)] text-[var(--pdp-lib-fg)]
+                 border border-[var(--pdp-card-border)] rounded-2xl p-4 sm:p-5
+                 hover:border-[var(--pdp-card-hover-br)]
+                 hover:shadow-[var(--pdp-card-hover-sh)]
                  transition-[border-color,box-shadow] duration-300"
     >
-      {/* Фоновое пятно */}
+      {/* Фоновое пятно — тёмно-зелёное */}
       {!reduce && (
         <motion.span
           aria-hidden="true"
-          className="pointer-events-none absolute -top-12 -right-12 size-36 rounded-full blur-2xl bg-[var(--primary)]/10"
+          className="pointer-events-none absolute -top-12 -right-12 size-36 rounded-full blur-2xl bg-[var(--pdp-lib-accent)] opacity-60"
           animate={{ x: [0, -30, 0], y: [0, 28, 0] }}
           transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
         />
       )}
 
-      {/* Spotlight */}
-      <motion.span
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-        style={{ background: spotlight }}
-      />
-
-      {/* Блик */}
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-y-0 -left-1/2 w-1/2 -skew-x-12
-                   bg-gradient-to-r from-transparent via-[var(--primary)]/10 to-transparent
-                   -translate-x-full group-hover:translate-x-[320%]
-                   transition-transform duration-[900ms] ease-out"
-      />
-
       <div className="relative z-10">
+        {/* Бейдж «TASDIQLANDI» — тёмно-зелёный */}
         <span
           className="inline-flex items-center gap-1.5
                      text-[10px] font-bold uppercase tracking-widest
-                     text-[var(--success)] bg-[var(--success)]/12
+                     text-[var(--pdp-lib-accent-fg)]
+                     bg-[var(--pdp-lib-accent-soft)]
                      px-2 py-1 rounded-full"
         >
           <span className="relative grid place-items-center">
             {!reduce && (
               <motion.span
                 aria-hidden="true"
-                className="absolute size-3 rounded-full bg-[var(--success)]"
+                className="absolute size-3 rounded-full bg-[var(--pdp-lib-accent)]"
                 animate={{ scale: [1, 2.2], opacity: [0.45, 0] }}
                 transition={{
                   duration: 1.8,
@@ -112,7 +62,7 @@ export const UpcomingLessonCard = memo(function UpcomingLessonCard({
         </span>
 
         <h3
-          className="font-heading font-extrabold text-[var(--foreground)]
+          className="font-heading font-extrabold text-[var(--pdp-lib-fg)]
                      mt-2.5 mb-3 sm:mb-4 leading-tight line-clamp-2
                      text-[16px] sm:text-[18px] lg:text-xl"
         >
@@ -120,23 +70,23 @@ export const UpcomingLessonCard = memo(function UpcomingLessonCard({
         </h3>
 
         <div className="flex items-center gap-2.5 sm:gap-3 mb-3 sm:mb-4 min-w-0">
-          {/* Аватар с вращающимся кольцом */}
+          {/* Аватар с вращающимся кольцом — тёмно-зелёное */}
           <div className="relative shrink-0 size-12 sm:size-14 grid place-items-center">
             {!reduce && (
               <motion.span
                 aria-hidden="true"
-                className="absolute inset-0 rounded-full opacity-70 group-hover:opacity-100 transition-opacity"
+                className="absolute inset-0 rounded-full opacity-70"
                 style={{
                   background:
-                    "conic-gradient(from 0deg, var(--primary), transparent 55%, var(--primary))",
+                    "conic-gradient(from 0deg, var(--pdp-lib-accent-fg), transparent 55%, var(--pdp-lib-accent-fg))",
                 }}
                 animate={{ rotate: 360 }}
                 transition={{ duration: 6, repeat: Infinity, ease: "linear" }}
               />
             )}
             <div
-              className="relative rounded-full overflow-hidden bg-[var(--muted)]
-                         border-2 border-[var(--card)] size-10 sm:size-12"
+              className="relative rounded-full overflow-hidden bg-[var(--pdp-bg-elevated)]
+                         border-2 border-[var(--pdp-card-bg)] size-10 sm:size-12"
             >
               <img
                 src={`https://api.dicebear.com/7.x/avataaars/svg?seed=${encodeURIComponent(
@@ -154,37 +104,28 @@ export const UpcomingLessonCard = memo(function UpcomingLessonCard({
           </div>
 
           <div className="min-w-0">
-            <p className="text-[13px] sm:text-sm font-semibold text-[var(--foreground)] leading-tight truncate">
+            <p className="text-[13px] sm:text-sm font-semibold text-[var(--pdp-lib-fg)] leading-tight truncate">
               {lesson.teacherName}
             </p>
-            <p className="flex items-center gap-1 text-[11px] sm:text-xs text-[var(--muted-foreground)] truncate mt-0.5">
-              <CalendarClock
-                className="size-3 shrink-0 transition-transform duration-300 group-hover:rotate-12 group-hover:text-[var(--primary)]"
-                aria-hidden="true"
-              />
+            <p className="flex items-center gap-1 text-[11px] sm:text-xs text-[var(--pdp-lib-fg-muted)] truncate mt-0.5">
+              <CalendarClock className="size-3 shrink-0" aria-hidden="true" />
               {lesson.dateText}
             </p>
           </div>
         </div>
 
+        {/* CTA — тёмно-зелёная */}
         <motion.button
           type="button"
-          whileHover={reduce ? undefined : { scale: 1.02 }}
-          whileTap={reduce ? undefined : { scale: 0.97 }}
           className="relative overflow-hidden group/btn w-full py-2 sm:py-2.5 rounded-lg
-                     bg-[var(--primary)] hover:bg-[var(--primary-hover)]
-                     text-[var(--primary-foreground)]
+                     bg-[var(--pdp-lib-accent-soft)]
+                     text-[var(--pdp-lib-accent-fg)]
+                     hover:brightness-110
                      font-semibold text-[13px] sm:text-sm
-                     transition-colors cursor-pointer
-                     focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--primary)]"
+                     transition-[filter] cursor-pointer
+                     focus-visible:outline-2 focus-visible:outline-offset-2
+                     focus-visible:outline-[var(--pdp-lib-accent-fg)]"
         >
-          <span
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-y-0 -left-1/2 w-1/2 -skew-x-12
-                       bg-gradient-to-r from-transparent via-white/25 to-transparent
-                       -translate-x-full group-hover/btn:translate-x-[320%]
-                       transition-transform duration-700 ease-out"
-          />
           <span className="relative">Darsga yozilish</span>
         </motion.button>
       </div>

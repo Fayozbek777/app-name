@@ -4,9 +4,7 @@ import { Toaster } from "sonner";
 import { Sidebar } from "../../widgets/sidebar/Sidebar";
 import { Header } from "../../widgets/header/Header";
 import { useSidebarStore } from "../../store/sidebar/useSidebarStore";
-
-// Хелпер: берёт default, если он есть, иначе — named export по имени.
-// Защищает от "Lazy element type must resolve to a class or function".
+import "./styles/dashboard.css";
 
 export function DashboardLayout() {
   const {
@@ -17,7 +15,6 @@ export function DashboardLayout() {
   } = useSidebarStore();
 
   const innerContentRef = useRef<HTMLDivElement>(null);
-
   const location = useLocation();
 
   const handleCloseMobile = useCallback(() => {
@@ -52,22 +49,19 @@ export function DashboardLayout() {
   }, [handleKeyDown]);
 
   return (
-    <div className="pdp-app-bg relative h-dvh w-screen flex overflow-hidden text-[var(--foreground)]">
-      {/* Статичный фон */}
+    <div className="pdp-app-bg relative h-dvh w-screen flex overflow-hidden">
+      {/* Статичный фон со свечением (light/dark разруливает dashboard.css).
+          В dark фон = ровно #0e1316 (--pdp-bg), свечение — бирюзовое. */}
       <div
         aria-hidden="true"
-        className="pointer-events-none fixed inset-0 -z-10 transform-gpu"
-        style={{
-          background:
-            "radial-gradient(50% 50% at 25% 30%, color-mix(in srgb, var(--primary) 10%, transparent), transparent 70%), radial-gradient(45% 55% at 80% 70%, color-mix(in srgb, var(--primary) 8%, transparent), transparent 70%)",
-        }}
+        className="pdp-app-bg-glow pointer-events-none fixed inset-0 -z-10 transform-gpu"
       />
 
       {/* Мобильный overlay */}
       {mobileOpen && (
         <div
           onClick={handleCloseMobile}
-          className="fixed inset-0 z-40 bg-black/50 lg:hidden animate-[fadeIn_0.15s_ease-out]"
+          className="pdp-mobile-overlay fixed inset-0 z-40 lg:hidden pdp-fade-in"
           aria-hidden="true"
         />
       )}
@@ -85,14 +79,14 @@ export function DashboardLayout() {
         <main
           className="flex-1 h-0 min-h-0 overflow-y-auto overflow-x-hidden
                      will-change-scroll transform-gpu
+                     pdp-scroll-thin pdp-overscroll
                      px-3 sm:px-5 lg:px-8 xl:px-10 2xl:px-12
-                     py-4 sm:py-6 lg:py-8 xl:py-10
-                     pdp-scroll-thin pdp-overscroll"
+                     py-4 sm:py-6 lg:py-8 xl:py-10"
         >
           <div
             ref={innerContentRef}
             key={location.pathname}
-            className="max-w-[1600px] w-full mx-auto pb-10 animate-[fadeIn_0.2s_ease-out]"
+            className="max-w-[1600px] w-full mx-auto pb-10 pdp-fade-in"
           >
             <Outlet />
           </div>
@@ -105,10 +99,10 @@ export function DashboardLayout() {
         closeButton
         toastOptions={{
           style: {
-            borderRadius: "var(--radius)",
-            border: "1px solid var(--border)",
-            background: "var(--card)",
-            color: "var(--card-foreground)",
+            borderRadius: "var(--pdp-radius, 0.75rem)",
+            border: "1px solid var(--pdp-border, #243036)",
+            background: "var(--pdp-bg-elevated, #131a1e)",
+            color: "var(--pdp-fg, #e7eaeb)",
             fontSize: "0.95rem",
           },
         }}

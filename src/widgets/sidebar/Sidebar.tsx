@@ -25,8 +25,7 @@ const SMOOTH_TRANSITION =
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 /* ============================================================
-   Анимированный логотип: пульсирующее кольцо + вращающийся ореол
-   + мягкое «дыхание» картинки + hover/tap-эффекты.
+   Анимированный логотип
    ============================================================ */
 function AnimatedLogo({
   src = "../../../public/logos/logo.jpg",
@@ -45,7 +44,7 @@ function AnimatedLogo({
       whileTap={reduce ? undefined : { scale: 0.94 }}
       transition={{ duration: 0.3, ease: EASE }}
       className="relative grid place-items-center shrink-0 rounded-full
-                 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--primary)]"
+                 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--pdp-nav-active-fg)]"
       style={{ width: size, height: size }}
       aria-hidden={alt === "" ? true : undefined}
     >
@@ -53,7 +52,7 @@ function AnimatedLogo({
       {!reduce && (
         <motion.span
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 rounded-full border border-[var(--primary)]/40"
+          className="pointer-events-none absolute inset-0 rounded-full border border-[var(--pdp-logo-ring)]"
           animate={{ scale: [1, 1.35], opacity: [0.35, 0] }}
           transition={{ duration: 2.6, repeat: Infinity, ease: "easeOut" }}
         />
@@ -63,9 +62,8 @@ function AnimatedLogo({
       {!reduce && (
         <motion.span
           aria-hidden="true"
-          className="pointer-events-none absolute inset-[-15%] rounded-full
-                     bg-[conic-gradient(from_0deg,transparent_0deg,transparent_300deg,color-mix(in_srgb,var(--primary)_60%,transparent)_360deg)]
-                     opacity-60"
+          className="pointer-events-none absolute inset-[-15%] rounded-full opacity-60
+                     bg-[conic-gradient(from_0deg,transparent_0deg,transparent_300deg,var(--pdp-logo-glow)_360deg)]"
           animate={{ rotate: 360 }}
           transition={{ duration: 10, repeat: Infinity, ease: "linear" }}
         />
@@ -95,8 +93,7 @@ function AnimatedLogo({
       {!reduce && (
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 -z-10 rounded-full
-                     blur-md bg-[color-mix(in_srgb,var(--primary)_18%,transparent)]"
+          className="pointer-events-none absolute inset-0 -z-10 rounded-full blur-md bg-[var(--pdp-logo-glow)]"
         />
       )}
     </motion.div>
@@ -104,8 +101,7 @@ function AnimatedLogo({
 }
 
 /* ============================================================
-   Анимированный пункт навигации — «живой» hover с бликом,
-   пульсирующей иконкой и подсветкой активного состояния.
+   Анимированный пункт навигации
    ============================================================ */
 function NavItem({
   to,
@@ -133,10 +129,10 @@ function NavItem({
         cn(
           "group relative flex items-center overflow-hidden rounded-xl px-[11px] py-2.5 text-sm font-medium",
           "transition-colors duration-200",
-          "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--primary)]",
+          "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--pdp-nav-active-fg)]",
           isActive
-            ? "bg-[var(--primary-soft)] text-[var(--primary)]"
-            : "text-[var(--sidebar-foreground)] hover:bg-white/5 hover:text-white",
+            ? "bg-[var(--pdp-nav-active-bg)] text-[var(--pdp-nav-active-fg)]"
+            : "text-[var(--pdp-sidebar-fg)] hover:bg-[var(--pdp-nav-hover-bg)] hover:text-[var(--pdp-hover-fg)]",
         )
       }
     >
@@ -147,9 +143,9 @@ function NavItem({
             <span
               aria-hidden="true"
               className="pointer-events-none absolute inset-y-0 -left-1/2 w-1/2 -skew-x-12
-                         bg-gradient-to-r from-transparent via-[var(--primary)]/10 to-transparent
                          -translate-x-full group-hover:translate-x-[320%]
-                         transition-transform duration-[900ms]"
+                         transition-transform duration-[900ms]
+                         bg-gradient-to-r from-transparent via-[var(--pdp-shine)] to-transparent"
             />
           )}
 
@@ -158,7 +154,7 @@ function NavItem({
             {isActive && !reduce && (
               <motion.span
                 aria-hidden="true"
-                className="absolute inset-0 rounded-md border border-[var(--primary)]/40"
+                className="absolute inset-0 rounded-md border border-[var(--pdp-logo-ring)]"
                 animate={{ scale: [1, 1.55], opacity: [0.35, 0] }}
                 transition={{
                   duration: 2.4,
@@ -194,9 +190,11 @@ function NavItem({
             <span
               aria-hidden="true"
               className="ml-auto hidden lg:grid place-items-center h-4 w-4 rounded-full
-                         bg-white/0 text-[var(--muted-foreground)] opacity-0
+                         opacity-0 bg-transparent text-[var(--pdp-sidebar-fg)]
                          transition-all duration-300
-                         group-hover:opacity-100 group-hover:bg-[var(--primary)] group-hover:text-[var(--primary-foreground)]"
+                         group-hover:opacity-100
+                         group-hover:bg-[var(--pdp-nav-active-fg)]
+                         group-hover:text-[var(--pdp-sidebar-bg)]"
             >
               <svg
                 viewBox="0 0 24 24"
@@ -242,7 +240,6 @@ export const Sidebar = memo(function Sidebar({
     };
   }, [isMobileOpen, onCloseMobile]);
 
-  // Варианты для каскадного появления пунктов навигации
   const listVariants: Variants = {
     hidden: {},
     show: { transition: { staggerChildren: 0.07, delayChildren: 0.12 } },
@@ -259,7 +256,7 @@ export const Sidebar = memo(function Sidebar({
         onClick={onCloseMobile}
         aria-hidden="true"
         className={cn(
-          "fixed inset-0 z-40 bg-black/50 backdrop-blur-[2px] lg:hidden",
+          "fixed inset-0 z-40 pdp-mobile-overlay lg:hidden",
           "transition-opacity duration-[380ms] ease-[cubic-bezier(0.22,1,0.36,1)]",
           isMobileOpen
             ? "opacity-100 pointer-events-auto"
@@ -272,13 +269,13 @@ export const Sidebar = memo(function Sidebar({
         aria-label="Main navigation"
         className={cn(
           "fixed inset-y-0 left-0 z-50 flex flex-col justify-between overflow-x-hidden",
-          "bg-[var(--sidebar-bg)] border-r border-[var(--border)] p-3",
+          "bg-[var(--pdp-sidebar-bg)] border-r border-[var(--pdp-sidebar-border)] p-3",
           "will-change-[transform,width]",
           SMOOTH_TRANSITION,
           // Мобилка: выезд сбоку
           "w-64",
           isMobileOpen ? "translate-x-0" : "-translate-x-full",
-          // Десктоп: плавное изменение ширины (256px <-> 64px)
+          // Десктоп: плавное изменение ширины
           "lg:static lg:translate-x-0",
           isDesktopCollapsed ? "lg:w-16" : "lg:w-64",
         )}
@@ -286,7 +283,6 @@ export const Sidebar = memo(function Sidebar({
         <div className="space-y-6">
           {/* ШАПКА: логотип + кнопка-тоггл */}
           <div className="relative flex items-center justify-between px-0.5 pt-1 min-h-[36px]">
-            {/* Логотип + подпись */}
             <div className="flex items-center gap-2.5 min-w-0">
               <AnimatedLogo reduce={reduce} size={32} />
               <div
@@ -298,10 +294,10 @@ export const Sidebar = memo(function Sidebar({
                     : "lg:w-36 lg:opacity-100",
                 )}
               >
-                <div className="font-heading text-lg font-extrabold leading-none text-white">
+                <div className="font-heading text-lg font-extrabold leading-none text-[var(--pdp-sidebar-fg-hover)]">
                   PDP
                 </div>
-                <div className="text-[10px] tracking-widest uppercase text-[var(--muted-foreground)] mt-1 truncate">
+                <div className="text-[10px] tracking-widest uppercase mt-1 truncate text-[var(--pdp-sidebar-fg)]">
                   {t("sidebar.portalName", "Talaba portali")}
                 </div>
               </div>
@@ -314,7 +310,8 @@ export const Sidebar = memo(function Sidebar({
               whileHover={reduce ? undefined : { scale: 1.1, rotate: 90 }}
               whileTap={reduce ? undefined : { scale: 0.9 }}
               transition={{ duration: 0.25, ease: EASE }}
-              className="lg:hidden p-1.5 text-[var(--muted-foreground)] hover:text-white rounded-lg focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--primary)]"
+              className="lg:hidden p-1.5 rounded-lg text-[var(--pdp-sidebar-fg)] hover:text-[var(--pdp-hover-fg)]
+                         focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--pdp-nav-active-fg)]"
               aria-label={t("common.closeMenu", "Закрыть меню")}
             >
               <X className="h-5 w-5" aria-hidden="true" />
@@ -328,13 +325,12 @@ export const Sidebar = memo(function Sidebar({
               whileTap={reduce ? undefined : { scale: 0.92 }}
               transition={{ duration: 0.25, ease: EASE }}
               className={cn(
-                "hidden lg:inline-flex items-center justify-center p-1.5 rounded-lg shrink-0",
-                "text-[var(--muted-foreground)] hover:text-white hover:bg-white/5",
-                "focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--primary)] cursor-pointer",
+                "hidden lg:inline-flex items-center justify-center p-1.5 rounded-lg shrink-0 cursor-pointer",
+                "text-[var(--pdp-sidebar-fg)] hover:text-[var(--pdp-hover-fg)] hover:bg-[var(--pdp-nav-hover-bg)]",
+                "focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--pdp-nav-active-fg)]",
                 SMOOTH_TRANSITION,
-                // Когда свернуто — мягко накладывается поверх логотипа при наведении или остаётся доступной
                 isDesktopCollapsed &&
-                  "lg:absolute lg:inset-0 lg:w-full lg:h-full lg:opacity-0 lg:hover:opacity-100 lg:bg-[var(--sidebar-bg)]/90",
+                  "lg:absolute lg:inset-0 lg:w-full lg:h-full lg:opacity-0 lg:hover:opacity-100 lg:bg-[var(--pdp-sidebar-bg)]/90",
               )}
               aria-label={
                 isDesktopCollapsed
@@ -379,7 +375,7 @@ export const Sidebar = memo(function Sidebar({
           </motion.nav>
         </div>
 
-        {/* Низ — кнопка поддержки с пульсирующим кольцом */}
+        {/* Низ — кнопка поддержки */}
         <div className="mt-4">
           <motion.button
             type="button"
@@ -392,29 +388,27 @@ export const Sidebar = memo(function Sidebar({
                 : undefined
             }
             className={cn(
-              "group relative flex w-full items-center overflow-hidden rounded-xl px-[11px] py-2.5 text-sm",
-              "text-[var(--sidebar-foreground)] hover:bg-white/5 hover:text-white",
-              "transition-colors duration-200 cursor-pointer",
-              "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--primary)]",
+              "group relative flex w-full items-center overflow-hidden rounded-xl px-[11px] py-2.5 text-sm cursor-pointer",
+              "text-[var(--pdp-sidebar-fg)] hover:bg-[var(--pdp-nav-hover-bg)] hover:text-[var(--pdp-hover-fg)]",
+              "transition-colors duration-200",
+              "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--pdp-nav-active-fg)]",
             )}
           >
-            {/* Блик */}
             {!reduce && (
               <span
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-y-0 -left-1/2 w-1/2 -skew-x-12
-                           bg-gradient-to-r from-transparent via-[var(--primary)]/10 to-transparent
                            -translate-x-full group-hover:translate-x-[320%]
-                           transition-transform duration-[900ms]"
+                           transition-transform duration-[900ms]
+                           bg-gradient-to-r from-transparent via-[var(--pdp-shine)] to-transparent"
               />
             )}
 
             <span className="relative grid place-items-center shrink-0">
-              {/* Пульсирующее кольцо */}
               {!reduce && (
                 <motion.span
                   aria-hidden="true"
-                  className="absolute inset-0 rounded-md border border-[var(--primary)]/40"
+                  className="absolute inset-0 rounded-md border border-[var(--pdp-logo-ring)]"
                   animate={{ scale: [1, 1.55], opacity: [0.3, 0] }}
                   transition={{
                     duration: 2.4,

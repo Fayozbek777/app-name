@@ -7,5 +7,4 @@ export * from "./components/WeeklyActivityChart";
 export * from "./components/right-panel/UpcomingLessonCard";
 export * from "./components/right-panel/GroupLeadersCard";
 export * from "./components/right-panel/MiniGamesList";
-// Экспорт хука для использования в странице
 export * from "./models/dashboard.queries";

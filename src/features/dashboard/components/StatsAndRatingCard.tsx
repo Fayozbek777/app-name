@@ -1,19 +1,11 @@
-import { useEffect, useRef, type ReactNode, type PointerEvent } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 import { cn } from "../../../utils/cn";
 import { StatsData } from "../types/dashboard.types";
 import { Coins, Star, TrendingUp, Trophy } from "lucide-react";
-import {
-  motion,
-  useMotionTemplate,
-  useMotionValue,
-  useReducedMotion,
-  useSpring,
-  type Variants,
-} from "framer-motion";
+import { motion, useReducedMotion, type Variants } from "framer-motion";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-/* Каскад: сначала верхняя карточка, потом рейтинг */
 const listVariants: Variants = {
   hidden: {},
   show: { transition: { staggerChildren: 0.1, delayChildren: 0.05 } },
@@ -40,7 +32,6 @@ function useCounter(
       ref.current.textContent = value.toLocaleString();
       return;
     }
-    // Простой RAF-счётчик без GSAP — легче
     const duration = 1200;
     const start = performance.now();
     let raf = 0;
@@ -57,7 +48,7 @@ function useCounter(
   }, [value, reduce, ref]);
 }
 
-/* ───────── Общая «живая» карточка: spotlight + наклон + блик ───────── */
+/* ───────── Карточка как у StudentWelcomeHeader: тот же bg/рамка/тень ───────── */
 
 function StatCard({
   children,
@@ -68,69 +59,29 @@ function StatCard({
   className?: string;
   reduce: boolean;
 }) {
-  const mx = useMotionValue(-300);
-  const my = useMotionValue(-300);
-  const tiltX = useMotionValue(0);
-  const tiltY = useMotionValue(0);
-  const rotateX = useSpring(tiltX, { stiffness: 220, damping: 20 });
-  const rotateY = useSpring(tiltY, { stiffness: 220, damping: 20 });
-
-  const spotlight = useMotionTemplate`radial-gradient(200px circle at ${mx}px ${my}px, color-mix(in srgb, var(--primary) 16%, transparent), transparent 70%)`;
-
-  const handleMove = (e: PointerEvent<HTMLDivElement>) => {
-    if (reduce || e.pointerType !== "mouse") return;
-    const r = e.currentTarget.getBoundingClientRect();
-    const x = e.clientX - r.left;
-    const y = e.clientY - r.top;
-    mx.set(x);
-    my.set(y);
-    tiltY.set((x / r.width - 0.5) * 5);
-    tiltX.set(-(y / r.height - 0.5) * 5);
-  };
-  const handleLeave = () => {
-    mx.set(-300);
-    my.set(-300);
-    tiltX.set(0);
-    tiltY.set(0);
-  };
-
   return (
     <motion.div
       variants={cardVariants}
-      whileHover={reduce ? undefined : { y: -4 }}
-      onPointerMove={handleMove}
-      onPointerLeave={handleLeave}
-      style={{ rotateX, rotateY, transformPerspective: 900 }}
       className={cn(
-        "relative overflow-hidden group",
-        "bg-[var(--card)] text-[var(--card-foreground)]",
-        "border border-[var(--border)] rounded-2xl",
-        "hover:border-[var(--primary)]/50",
-        "hover:shadow-[0_14px_32px_-14px_color-mix(in_srgb,var(--primary)_40%,transparent)]",
+        "relative overflow-hidden group rounded-2xl",
+        // ровно те же токены, что у StudentWelcomeHeader
+        "bg-[var(--pdp-card-bg)] text-[var(--pdp-stat-fg)]",
+        "border border-[var(--pdp-card-border)]",
+        "hover:border-[var(--pdp-card-hover-br)]",
+        "hover:shadow-[var(--pdp-card-hover-sh)]",
         "transition-[border-color,box-shadow] duration-300",
         className,
       )}
     >
+      {/* Мягкое «дыхание» — тёмно-зелёное, без hover-зависимости */}
       {!reduce && (
         <motion.span
           aria-hidden="true"
-          className="pointer-events-none absolute -top-12 -right-12 size-36 rounded-full blur-2xl bg-[var(--primary)]/10"
+          className="pointer-events-none absolute -top-12 -right-12 size-36 rounded-full blur-2xl bg-[var(--pdp-stat-accent)] opacity-70"
           animate={{ x: [0, -30, 0], y: [0, 28, 0] }}
           transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
         />
       )}
-      <motion.span
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-        style={{ background: spotlight }}
-      />
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-y-0 -left-1/2 w-1/2 -skew-x-12
-                   bg-gradient-to-r from-transparent via-[var(--primary)]/10 to-transparent
-                   -translate-x-full group-hover:translate-x-[320%]
-                   transition-transform duration-[900ms] ease-out"
-      />
       {children}
     </motion.div>
   );
@@ -163,7 +114,6 @@ export function StatsAndRatingCard({ stats }: { stats: StatsData }) {
       >
         <div className="relative z-10 flex items-center w-full">
           <div className="flex flex-col items-center gap-1 sm:gap-1.5 flex-1 min-w-0 px-2">
-            {/* Монета: периодически переворачивается */}
             <motion.span
               aria-hidden="true"
               className="inline-grid"
@@ -176,31 +126,29 @@ export function StatsAndRatingCard({ stats }: { stats: StatsData }) {
                 ease: "easeInOut",
               }}
             >
-              <Coins className="size-5 sm:size-6 text-[var(--coin)]" />
+              <Coins className="size-5 sm:size-6 text-[var(--pdp-stat-coin)]" />
             </motion.span>
             <p
               ref={coinsRef}
-              className="tabular-nums font-extrabold tracking-tight text-[var(--foreground)]
+              className="tabular-nums font-extrabold tracking-tight text-[var(--pdp-stat-fg)]
                          text-[22px] sm:text-[26px] lg:text-[28px] leading-none truncate max-w-full"
             >
               0
             </p>
-            <p className="text-[11px] sm:text-xs text-[var(--muted-foreground)] truncate">
+            <p className="text-[11px] sm:text-xs text-[var(--pdp-stat-fg-muted)] truncate">
               Tangalar
             </p>
           </div>
 
-          {/* Разделитель, «вырастает» при загрузке */}
           <motion.span
             aria-hidden="true"
-            className="self-stretch w-px origin-center bg-[var(--border)]"
+            className="self-stretch w-px origin-center bg-[var(--pdp-stat-divider)]"
             initial={reduce ? false : { scaleY: 0 }}
             animate={{ scaleY: 1 }}
             transition={{ duration: 0.7, ease: EASE, delay: 0.3 }}
           />
 
           <div className="flex flex-col items-center gap-1 sm:gap-1.5 flex-1 min-w-0 px-2">
-            {/* Звезда: мерцает */}
             <motion.span
               aria-hidden="true"
               className="inline-grid"
@@ -215,16 +163,16 @@ export function StatsAndRatingCard({ stats }: { stats: StatsData }) {
                 delay: 1,
               }}
             >
-              <Star className="size-5 sm:size-6 text-[var(--coin)]" />
+              <Star className="size-5 sm:size-6 text-[var(--pdp-stat-coin)]" />
             </motion.span>
             <p
               ref={pointsRef}
-              className="tabular-nums font-extrabold tracking-tight text-[var(--foreground)]
+              className="tabular-nums font-extrabold tracking-tight text-[var(--pdp-stat-fg)]
                          text-[22px] sm:text-[26px] lg:text-[28px] leading-none truncate max-w-full"
             >
               0
             </p>
-            <p className="text-[11px] sm:text-xs text-[var(--muted-foreground)] truncate">
+            <p className="text-[11px] sm:text-xs text-[var(--pdp-stat-fg-muted)] truncate">
               Ballar
             </p>
           </div>
@@ -237,14 +185,13 @@ export function StatsAndRatingCard({ stats }: { stats: StatsData }) {
         className="px-4 py-4 sm:px-5 sm:py-5 flex items-center justify-between gap-3"
       >
         <div className="relative z-10 min-w-0">
-          <p className="text-[11px] sm:text-xs text-[var(--muted-foreground)] mb-1 truncate">
+          <p className="text-[11px] sm:text-xs text-[var(--pdp-stat-fg-muted)] mb-1 truncate">
             Filial reytingi
           </p>
-          <p className="tabular-nums font-extrabold text-[var(--foreground)] truncate leading-none text-[22px] sm:text-[26px] lg:text-[28px]">
+          <p className="tabular-nums font-extrabold text-[var(--pdp-stat-fg)] truncate leading-none text-[22px] sm:text-[26px] lg:text-[28px]">
             #<span ref={ratingRef}>0</span>
           </p>
-          <div className="flex items-center gap-1 text-[var(--success)] mt-1.5 text-[11px] sm:text-xs font-semibold">
-            {/* Стрелка тренда подпрыгивает вверх */}
+          <div className="flex items-center gap-1 text-[var(--pdp-stat-success)] mt-1.5 text-[11px] sm:text-xs font-semibold">
             <motion.span
               aria-hidden="true"
               className="inline-grid shrink-0"
@@ -262,21 +209,18 @@ export function StatsAndRatingCard({ stats }: { stats: StatsData }) {
           </div>
         </div>
 
-        {/* Трофей: пульсирующее кольцо + покачивание */}
         <div className="relative z-10 shrink-0 size-12 sm:size-14">
           {!reduce && (
             <motion.span
               aria-hidden="true"
-              className="absolute inset-0 rounded-2xl bg-[var(--primary)]"
-              animate={{ scale: [1, 1.5], opacity: [0.28, 0] }}
+              className="absolute inset-0 rounded-2xl bg-[var(--pdp-stat-accent)]"
+              animate={{ scale: [1, 1.5], opacity: [0.3, 0] }}
               transition={{ duration: 2.4, repeat: Infinity, ease: "easeOut" }}
             />
           )}
           <motion.div
             className="relative grid place-items-center size-full rounded-2xl
-                       bg-[var(--primary-soft)] text-[var(--primary)]
-                       transition-transform duration-300 ease-out
-                       group-hover:scale-110"
+                       bg-[var(--pdp-stat-accent-soft)] text-[var(--pdp-stat-accent-fg)]"
             animate={reduce ? undefined : { rotate: [0, -8, 8, -4, 0] }}
             transition={{
               duration: 1.1,
