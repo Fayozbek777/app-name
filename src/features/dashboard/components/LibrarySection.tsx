@@ -6,7 +6,6 @@ import { Play, Headphones, BookOpen } from "lucide-react";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-/* Каскадное появление карточек */
 const listVariants: Variants = {
   hidden: {},
   show: { transition: { staggerChildren: 0.1, delayChildren: 0.08 } },
@@ -21,8 +20,6 @@ const cardVariants: Variants = {
     transition: { duration: 0.6, ease: EASE },
   },
 };
-
-/* ───────── Карточка как у StudentWelcomeHeader: тот же bg/рамка/hover ───────── */
 
 function LibraryCard({
   children,
@@ -49,7 +46,6 @@ function LibraryCard({
   );
 }
 
-/* Эквалайзер — «подкаст играет», тёмно-зелёный */
 function Equalizer({ reduce }: { reduce: boolean }) {
   const bars = [0.55, 1, 0.7, 0.9, 0.45];
   return (
@@ -71,8 +67,6 @@ function Equalizer({ reduce }: { reduce: boolean }) {
     </div>
   );
 }
-
-/* ───────────────────────── Section ───────────────────────── */
 
 export interface LibrarySectionProps {
   items: LibraryItem[];
@@ -135,12 +129,12 @@ function LibrarySectionBase({ items }: LibrarySectionProps) {
         <LibraryCard
           reduce={reduce}
           className="p-4 sm:p-5 flex flex-col justify-between
-                     h-[180px] lg:h-[204px] col-span-2 sm:col-span-1"
+                     h-[220px] lg:h-[250px] col-span-2 sm:col-span-1"
         >
           {!reduce && (
             <motion.span
               aria-hidden="true"
-              className="pointer-events-none absolute -top-12 -right-12 size-36 rounded-full blur-2xl bg-[var(--pdp-lib-accent)] opacity-70"
+              className="pointer-events-none absolute -top-12 -right-12 size-36 rounded-full blur-2xl bg-[var(--pdp-lib-accent-soft)] opacity-70"
               animate={{ x: [0, -30, 0], y: [0, 30, 0] }}
               transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
             />
@@ -165,7 +159,11 @@ function LibrarySectionBase({ items }: LibrarySectionProps) {
             <Equalizer reduce={reduce} />
 
             <motion.div
-              className="w-16 lg:w-20 shrink-0"
+              className="relative w-28 lg:w-36 shrink-0 flex items-center justify-center
+             bg-white/40 dark:bg-black/20 rounded-2xl p-1
+             shadow-[0_8px_24px_-8px_rgba(0,0,0,0.15)] dark:shadow-[0_8px_24px_-8px_rgba(0,0,0,0.5)]
+             border border-white/50 dark:border-white/10
+             backdrop-blur-md overflow-hidden group/img"
               style={{ aspectRatio: "1 / 1" }}
               animate={reduce ? undefined : { y: [0, -5, 0] }}
               transition={{
@@ -174,19 +172,22 @@ function LibrarySectionBase({ items }: LibrarySectionProps) {
                 ease: "easeInOut",
               }}
             >
+              <div className="absolute inset-0 bg-gradient-to-tr from-emerald-400/20 to-transparent opacity-0 group-hover/img:opacity-100 transition-opacity duration-500" />
+
               <img
-                src="https://cdn-icons-png.flaticon.com/512/3022/3022101.png"
+                src="../../../../public/images/headphones.png"
                 alt=""
                 aria-hidden="true"
-                width={64}
-                height={64}
+                width={128}
+                height={128}
                 loading="lazy"
                 decoding="async"
                 fetchPriority="low"
                 referrerPolicy="no-referrer"
-                className="size-full object-contain opacity-90 select-none pointer-events-none
-                           transition-transform duration-500 ease-out
-                           group-hover:scale-105 group-hover:-rotate-3 group-hover:opacity-100"
+                /* scale-125 o'rniga shunchaki size-full object-cover qo'ydik */
+                className="relative z-10 size-full object-cover rounded-2xl drop-shadow-md select-none pointer-events-none
+               transition-all duration-500 ease-out
+               group-hover:scale-110 group-hover:drop-shadow-xl"
               />
             </motion.div>
           </div>
@@ -198,7 +199,7 @@ function LibrarySectionBase({ items }: LibrarySectionProps) {
             <LibraryCard
               reduce={reduce}
               className="p-3 sm:p-4 flex items-center justify-between gap-3
-                         h-[84px] lg:h-[94px]"
+                         h-[109px] lg:h-[117px]"
             >
               <div className="relative z-10 min-w-0 flex-1">
                 <div className="flex items-center gap-1.5 text-[var(--pdp-lib-accent-fg)] mb-1">
@@ -215,36 +216,19 @@ function LibrarySectionBase({ items }: LibrarySectionProps) {
                 </p>
               </div>
 
-              <div className="relative z-10 shrink-0 size-10 sm:size-11">
-                {!reduce && (
-                  <motion.span
-                    aria-hidden="true"
-                    className="absolute inset-0 rounded-xl bg-[var(--pdp-lib-accent)]"
-                    animate={{ scale: [1, 1.6], opacity: [0.35, 0] }}
-                    transition={{
-                      duration: 2.2,
-                      repeat: Infinity,
-                      ease: "easeOut",
-                    }}
-                  />
-                )}
-                <motion.button
-                  type="button"
-                  aria-label={`Воспроизвести: ${video.title}`}
-                  whileHover={reduce ? undefined : { scale: 1.05 }}
-                  whileTap={reduce ? undefined : { scale: 0.95 }}
-                  className="relative grid place-items-center size-full rounded-xl
-                             bg-[var(--pdp-lib-play-bg)] text-[var(--pdp-lib-play-fg)]
-                             transition-colors cursor-pointer
-                             hover:brightness-110
-                             focus-visible:outline-2 focus-visible:outline-offset-2
-                             focus-visible:outline-[var(--pdp-lib-accent-fg)]"
-                >
-                  <Play
-                    className="size-4 fill-current ml-0.5"
-                    aria-hidden="true"
-                  />
-                </motion.button>
+              <div
+                className="relative z-10 shrink-0 size-16 sm:size-20 flex items-center justify-center
+                           bg-white/40 dark:bg-black/20 rounded-xl
+                           shadow-[0_4px_12px_-4px_rgba(0,0,0,0.15)] dark:shadow-[0_4px_12px_-4px_rgba(0,0,0,0.5)]
+                           border border-white/50 dark:border-white/10
+                           backdrop-blur-md overflow-hidden group/img"
+              >
+                <div className="absolute inset-0 bg-gradient-to-tr from-red-500/10 to-transparent opacity-0 group-hover/img:opacity-100 transition-opacity duration-500" />
+                <img
+                  src="../../../../public/images/youtube.png"
+                  alt=""
+                  className="relative z-10 size-full object-contain scale-165 drop-shadow-sm transition-transform duration-500 ease-out group-hover:scale-[1.35] group-hover:rotate-3"
+                />
               </div>
             </LibraryCard>
           )}
@@ -253,7 +237,7 @@ function LibrarySectionBase({ items }: LibrarySectionProps) {
             <LibraryCard
               reduce={reduce}
               className="p-3 sm:p-4 flex items-center justify-between gap-3
-                         h-[84px] lg:h-[94px]"
+                         h-[109px] lg:h-[117px]"
             >
               <div className="relative z-10 min-w-0 flex-1">
                 <div className="flex items-center gap-1.5 text-[var(--pdp-lib-accent-fg)] mb-1">
@@ -270,9 +254,16 @@ function LibrarySectionBase({ items }: LibrarySectionProps) {
                 </p>
               </div>
 
+              {/* =========================================================
+                  KITOB RASMI KONTEYNERI (FON QAYTARILDI)
+                  ========================================================= */}
               <motion.div
-                className="relative z-10 shrink-0 rounded-lg overflow-hidden bg-[var(--pdp-lib-accent-soft)]
-                           size-12 sm:size-14"
+                className="relative z-10 shrink-0 rounded-xl overflow-hidden
+                           bg-white/40 dark:bg-black/20 p-1.5
+                           shadow-[0_6px_16px_-6px_rgba(0,0,0,0.15)] dark:shadow-[0_6px_16px_-6px_rgba(0,0,0,0.5)]
+                           border border-white/50 dark:border-white/10
+                           backdrop-blur-md group/img
+                           size-16 sm:size-20"
                 animate={reduce ? undefined : { y: [0, -3, 0] }}
                 transition={{
                   duration: 3.8,
@@ -280,19 +271,20 @@ function LibrarySectionBase({ items }: LibrarySectionProps) {
                   ease: "easeInOut",
                 }}
               >
+                <div className="absolute inset-0 bg-gradient-to-tr from-blue-500/10 to-transparent opacity-0 group-hover/img:opacity-100 transition-opacity duration-500" />
                 <img
-                  src="https://cdn-icons-png.flaticon.com/512/2232/2232688.png"
+                  src="../../../../public/images/books.png"
                   alt=""
                   aria-hidden="true"
-                  width={48}
-                  height={48}
+                  width={64}
+                  height={64}
                   loading="lazy"
                   decoding="async"
                   fetchPriority="low"
                   referrerPolicy="no-referrer"
-                  className="size-full object-cover opacity-90 select-none pointer-events-none
+                  className="relative z-10 size-full object-contain scale-165 rounded-lg drop-shadow-sm select-none pointer-events-none
                              transition-transform duration-500 ease-out
-                             group-hover:scale-105 group-hover:rotate-3 group-hover:opacity-100"
+                             group-hover:scale-[1.35] group-hover:rotate-3"
                 />
               </motion.div>
             </LibraryCard>

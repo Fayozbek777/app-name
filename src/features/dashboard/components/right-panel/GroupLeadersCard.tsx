@@ -187,7 +187,7 @@ export const GroupLeadersCard = memo(function GroupLeadersCard({
         </span>
       </div>
 
-      <ol className="space-y-[clamp(6px,0.5vw,10px)]">
+    <ol className="space-y-[clamp(6px,0.5vw,10px)] text-black  ">
         {items.map((leader, i) => (
           <LeaderRow
             key={leader.id}

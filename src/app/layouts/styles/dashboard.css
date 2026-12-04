@@ -1,19 +1,20 @@
-/* ============================================================
-   dashboard.css
-   Токены + фон + скроллбар + мелочи для DashboardLayout
-   Базовый цвет: #0e1316
-   ============================================================ */
-
-/* ---------- LIGHT THEME ---------- */
-/* ============================================================
-   SIDEBAR TOKENS
-   ============================================================ */
-
-/* ============================================================
-   SIDEBAR TOKENS
-   ============================================================ */
-
 :root {
+  /* Base Variables */
+  --background: #f8fafc;
+  --foreground: #0e1316;
+  --card: #ffffff;
+  --card-foreground: #0e1316;
+  --popover: #ffffff;
+  --popover-foreground: #0e1316;
+  --border: #e3e7e9;
+  --input: #e3e7e9;
+  --ring: #0e1316;
+  --primary: #0e1316;
+  --primary-foreground: #ffffff;
+
+  /* SIDEBAR */
+  --pdp-hw-border: #a7f3d0; /* "Darsga yozilish" bilan bir xil yumshoq yashil ramka */
+
   --pdp-sidebar-bg: #ffffff;
   --pdp-sidebar-border: #e3e7e9;
   --pdp-sidebar-fg: #2a3439;
@@ -24,6 +25,9 @@
   --pdp-hover-fg: #0e1316;
   --pdp-shine: color-mix(in srgb, #0e1316 10%, transparent);
   --pdp-logo-ring: color-mix(in srgb, #0e1316 40%, transparent);
+  --pdp-logo-glow: color-mix(in srgb, #0e1316 18%, transparent);
+
+  /* CARD */
   --pdp-card-bg: #ffffff;
   --pdp-card-border: #e3e7e9;
   --pdp-card-accent: #1d2a32;
@@ -34,85 +38,155 @@
   --pdp-card-hover-sh: 0 14px 32px -14px
     color-mix(in srgb, #1d2a32 35%, transparent);
   --pdp-card-ring: color-mix(in srgb, #1d2a32 45%, transparent);
-  --pdp-logo-glow: color-mix(in srgb, #0e1316 18%, transparent);
-  --pdp-hw-bg-from: #18362c;
-  --pdp-hw-bg-to: #0f221c;
-  --pdp-hw-fg: #eaf5f0;
-  --pdp-hw-fg-muted: color-mix(in srgb, #eaf5f0 75%, transparent);
-  --pdp-hw-accent: #34d399; /* зелёный прогресс */
-  --pdp-hw-coin: #fbbf24; /* CTA — тёплый жёлтый */
-  --pdp-hw-coin-fg: #0e1316;
-  --pdp-hw-shadow: 0 16px 36px -18px
-    color-mix(in srgb, #0f221c 65%, transparent);
-  --pdp-stat-bg: #0e1316;
-  --pdp-stat-border: #1c252a;
-  --pdp-stat-fg: #e7eaeb;
-  --pdp-stat-fg-muted: #8b979d;
 
-  /* тёмно-зелёный акцент (вместо яркого) */
-  --pdp-stat-accent: #1f3d30; /* пятна/свечение */
-  --pdp-stat-accent-soft: #16281f; /* фон трофея */
-  --pdp-stat-accent-fg: #7fb89a; /* текст трофея (приглушённо-зелёный) */
-  --pdp-stat-coin: #c9a14a; /* тёплый тёмно-золотой вместо яркого */
-  --pdp-stat-success: #4c8a68; /* тёмно-зелёный для +N pog'ona */
-  --pdp-stat-divider: #1c252a;
-  --pdp-stat-shadow: 0 10px 28px -18px rgb(0 0 0 / 0.55);
-  --pdp-hw-track: rgb(0 0 0 / 0.35);
-  --pdp-stat-fg: #e7eaeb;
-  --pdp-stat-fg-muted: #8b979d;
-  --pdp-stat-accent: #1f3d30;
-  --pdp-stat-accent-soft: #16281f;
-  --pdp-stat-accent-fg: #7fb89a;
-  --pdp-stat-coin: #c9a14a;
-  --pdp-stat-success: #4c8a68;
-  --pdp-lib-accent: #1f3d30; /* тёмно-зелёный акцент */
-  --pdp-lib-accent-soft: #16281f; /* мягкий фон */
-  --pdp-lib-accent-fg: #7fb89a; /* текст/иконки на акценте */
-  --pdp-lib-play-bg: #1f3d30; /* кнопка Play */
+  /* HOMEWORK CARD (LIGHT THEME - YORQIN) */
+  --pdp-hw-bg-from: #ecfdf5; /* Juda och, yorqin yashil fon (Darsga yozilish kabi) */
+  --pdp-hw-bg-to: #dcfce7;
+  --pdp-hw-fg: #0f172a; /* To'q matn (o'qish uchun qulay) */
+  --pdp-hw-fg-muted: #64748b; /* Kulrang matn */
+  --pdp-hw-accent: #10b981; /* Progress bar uchun yorqin yashil */
+  --pdp-hw-coin: #fbbf24; /* "Davom etish" tugmasi sariq */
+  --pdp-hw-coin-fg: #422006;
+  --pdp-hw-shadow: 0 10px 28px -18px rgb(0 0 0 / 0.1);
+  --pdp-hw-track: #d1d5db; /* Progress bar orqa foni */
+  --pdp-hw-glow: color-mix(in srgb, #34d399 20%, transparent);
+  --pdp-hw-shine: color-mix(in srgb, #34d399 30%, transparent);
+
+  /* UY VAZIFAM BADGE (LIGHT THEME) */
+  --pdp-hw-badge-bg: #ffffff; /* Badge foni oq, karta och yashil bo'lgani uchun */
+  --pdp-hw-badge-fg: #065f46;
+  --pdp-hw-badge-border: #a7f3d0;
+
+  /* "DARSCA YOZILISH" TUGMASI */
+  --pdp-btn-light-bg: #dcfce7;
+  --pdp-btn-light-fg: #14532d;
+  --pdp-btn-light-hover: #bbf7d0;
+
+  /* STATS */
+  --pdp-stat-bg: #ffffff;
+  --pdp-stat-border: #e3e7e9;
+  --pdp-stat-fg: #1d2a32;
+  --pdp-stat-fg-muted: #667780;
+  --pdp-stat-accent: #d7e8df;
+  --pdp-stat-accent-soft: #e3f0ea;
+  --pdp-stat-accent-fg: #2e5d47;
+  --pdp-stat-coin: #9c7a3f;
+  --pdp-stat-success: #2e5d47;
+  --pdp-stat-divider: #e3e7e9;
+  --pdp-stat-shadow: 0 10px 28px -18px rgb(0 0 0 / 0.12);
+
+  /* LIBRARY */
+  --pdp-lib-accent: #eef6f2;
+  --pdp-lib-accent-soft: #e3f0ea;
+  --pdp-lib-accent-fg: #7fb89a;
+  --pdp-lib-play-bg: #1f3d30;
   --pdp-lib-play-fg: #e6f2ec;
   --pdp-lib-badge-bg: #16281f;
-  --pdp-lib-fg: #e7eaeb;
-  --pdp-lib-fg-muted: #8b979d;
-  --pdp-bar-today-from: #2e5d47;
-  --pdp-stat-fg: #e7eaeb;
-  --pdp-stat-fg-muted: #8b979d;
-  --pdp-stat-accent-soft: #16281f;
-  --pdp-stat-accent-fg: #7fb89a;
-  --pdp-stat-coin: #c9a14a;
-  --pdp-stat-success: #4c8a68;
+  --pdp-lib-fg: #1d2a32;
+  --pdp-lib-fg-muted: #667780;
 
-  /* Медали (тёмные, приглушённые) */
-  --pdp-medal-1-bg: #c9a14a; /* золото (тёмное) */
-  --pdp-medal-1-fg: #0e1316;
-  --pdp-medal-2-bg: #6f7a80; /* серебро (тёмное) */
-  --pdp-medal-2-fg: #0e1316;
-  --pdp-medal-3-bg: #9c7a3f; /* бронза (тёмная) */
-  --pdp-medal-3-fg: #0e1316;
-  --pdp-medal-rest-bg: #1f2a30;
-  --pdp-medal-rest-fg: #8b979d;
+  /* MEDALS & BARS */
+  --pdp-bar-today-from: #2e5d47;
   --pdp-bar-today-to: #163025;
   --pdp-bar-from: #244a38;
   --pdp-bar-to: #10201a;
-  --pdp-stat-divider: #1c252a;
-  --pdp-hw-glow: color-mix(in srgb, #34d399 35%, transparent);
-  --pdp-hw-shine: color-mix(in srgb, #34d399 40%, transparent);
+
+  --pdp-medal-1-bg: #c9a14a;
+  --pdp-medal-1-fg: #0e1316;
+  --pdp-medal-2-bg: #6f7a80;
+  --pdp-medal-2-fg: #0e1316;
+  --pdp-medal-3-bg: #9c7a3f;
+  --pdp-medal-3-fg: #0e1316;
+  --pdp-medal-rest-bg: #1f2a30;
+  --pdp-medal-rest-fg: #8b979d;
 }
 
+/* ---------- DARK THEME ---------- */
 .dark {
+  /* Base Variables */
+  --background: #0e1316;
+  --foreground: #e7eaeb;
+  --card: #1d2a32;
+  --card-foreground: #e7eaeb;
+  --popover: #1d2a32;
+  --popover-foreground: #e7eaeb;
+  --pdp-hw-border: rgba(
+    255,
+    255,
+    255,
+    0.1
+  ); /* Qorong'i temada oq shaffof ramka qoladi */
+
+  --border: #26363f;
+  --input: #26363f;
+  --ring: #8fb8c4;
+  --primary: #00b533;
+  --primary-foreground: #ffffff;
+
+  /* SIDEBAR */
   --pdp-sidebar-bg: #0e1316;
   --pdp-sidebar-border: #1c252a;
   --pdp-bg: #0e1316;
   --pdp-bg-elevated: #131a1e;
-  --pdp-lib-accent: #183226;
-  --pdp-lib-accent-soft: #142a20;
-  --pdp-lib-accent-fg: #6ea88a;
+  --pdp-sidebar-fg: #a9b4b9;
+  --pdp-sidebar-fg-hover: #f0f3f4;
+  --pdp-nav-active-bg: color-mix(in srgb, #8fb8c4 16%, transparent);
+  --pdp-nav-active-fg: #cfe3ea;
+  --pdp-nav-hover-bg: color-mix(in srgb, #ffffff 5%, transparent);
+  --pdp-hover-fg: #f0f3f4;
+  --pdp-shine: color-mix(in srgb, #8fb8c4 22%, transparent);
+  --pdp-logo-ring: color-mix(in srgb, #8fb8c4 45%, transparent);
+  --pdp-logo-glow: color-mix(in srgb, #8fb8c4 22%, transparent);
+
+  /* CARD */
+  --pdp-card-bg: #1d2a32;
+  --pdp-card-border: #26363f;
+  --pdp-card-accent: #8fb8c4;
+  --pdp-card-glow-a: color-mix(in srgb, #8fb8c4 14%, transparent);
+  --pdp-card-glow-b: color-mix(in srgb, #8fb8c4 10%, transparent);
+  --pdp-card-shine: color-mix(in srgb, #8fb8c4 18%, transparent);
+  --pdp-card-hover-br: color-mix(in srgb, #8fb8c4 55%, transparent);
+  --pdp-card-hover-sh: 0 14px 32px -14px
+    color-mix(in srgb, #8fb8c4 40%, transparent);
+  --pdp-card-ring: color-mix(in srgb, #8fb8c4 50%, transparent);
+
+  /* HOMEWORK CARD (DARK THEME - AVVALGIDEK) */
+  --pdp-hw-bg-from: #142a22;
+  --pdp-hw-bg-to: #0d1a15;
+  --pdp-hw-fg: #e6f2ec;
+  --pdp-hw-fg-muted: color-mix(in srgb, #e6f2ec 72%, transparent);
+  --pdp-hw-accent: #4ade80;
+  --pdp-hw-coin: #f5c451;
+  --pdp-hw-coin-fg: #0e1316;
+  --pdp-hw-shadow: 0 18px 40px -18px color-mix(in srgb, #000 70%, transparent);
+  --pdp-hw-track: rgb(0 0 0 / 0.5);
+  --pdp-hw-glow: color-mix(in srgb, #4ade80 45%, transparent);
+  --pdp-hw-shine: color-mix(in srgb, #4ade80 45%, transparent);
+
+  /* STATS */
+  --pdp-stat-bg: #0e1316;
+  --pdp-stat-border: #1c252a;
   --pdp-stat-fg: #e7eaeb;
   --pdp-stat-fg-muted: #8b979d;
+  --pdp-stat-accent: #183226;
   --pdp-stat-accent-soft: #142a20;
   --pdp-stat-accent-fg: #6ea88a;
   --pdp-stat-coin: #b8923e;
   --pdp-stat-success: #3f7a5c;
+  --pdp-stat-divider: #1c252a;
+  --pdp-stat-shadow: 0 12px 30px -18px rgb(0 0 0 / 0.7);
 
+  /* LIBRARY */
+  --pdp-lib-accent: #183226;
+  --pdp-lib-accent-soft: #142a20;
+  --pdp-lib-accent-fg: #6ea88a;
+  --pdp-lib-play-bg: #1c3a2d;
+  --pdp-lib-play-fg: #e6f2ec;
+  --pdp-lib-badge-bg: #142a20;
+  --pdp-lib-fg: #e7eaeb;
+  --pdp-lib-fg-muted: #8b979d;
+
+  /* MEDALS & BARS */
   --pdp-medal-1-bg: #b8923e;
   --pdp-medal-1-fg: #0e1316;
   --pdp-medal-2-bg: #5d676c;
@@ -121,85 +195,34 @@
   --pdp-medal-3-fg: #0e1316;
   --pdp-medal-rest-bg: #1a242a;
   --pdp-medal-rest-fg: #8b979d;
-  --pdp-lib-play-bg: #1c3a2d;
-  --pdp-lib-play-fg: #e6f2ec;
-  --pdp-lib-badge-bg: #142a20;
-  --pdp-lib-fg: #e7eaeb;
-  --pdp-lib-fg-muted: #8b979d;
-  --pdp-sidebar-fg: #a9b4b9;
-  --pdp-sidebar-fg-hover: #f0f3f4;
-  --pdp-nav-active-bg: color-mix(in srgb, #8fb8c4 16%, transparent);
-  --pdp-nav-active-fg: #cfe3ea;
   --pdp-bar-today-from: #2a5742;
   --pdp-bar-today-to: #122a1f;
   --pdp-bar-from: #1f4030;
   --pdp-bar-to: #0c1a14;
-  --pdp-nav-hover-bg: color-mix(in srgb, #ffffff 5%, transparent);
-  --pdp-hover-fg: #f0f3f4;
-  --pdp-shine: color-mix(in srgb, #8fb8c4 22%, transparent);
-  --pdp-logo-ring: color-mix(in srgb, #8fb8c4 45%, transparent);
-  --pdp-logo-glow: color-mix(in srgb, #8fb8c4 22%, transparent);
-  --pdp-stat-fg: #e7eaeb;
-  --pdp-stat-fg-muted: #8b979d;
-  --pdp-stat-accent: #183226;
-  --pdp-stat-accent-soft: #142a20;
-  --pdp-stat-accent-fg: #6ea88a;
-  --pdp-stat-coin: #b8923e;
-  --pdp-stat-success: #3f7a5c;
-  --pdp-stat-divider: #1c252a;
-  --pdp-card-bg: #1d2a32;
-  --pdp-card-border: #26363f;
-  --pdp-card-accent: #8fb8c4;
-  --pdp-card-glow-a: color-mix(in srgb, #8fb8c4 14%, transparent);
-  --pdp-card-glow-b: color-mix(in srgb, #8fb8c4 10%, transparent);
-  --pdp-card-shine: color-mix(in srgb, #8fb8c4 18%, transparent);
-  --pdp-hw-bg-from: #142a22;
-  --pdp-hw-bg-to: #0d1a15;
-  --pdp-hw-fg: #e6f2ec;
-  --pdp-hw-fg-muted: color-mix(in srgb, #e6f2ec 72%, transparent);
-  --pdp-hw-accent: #4ade80;
-  --pdp-hw-coin: #f5c451;
-  --pdp-hw-coin-fg: #0e1316;
-  --pdp-stat-bg: #0e1316;
-  --pdp-stat-border: #1c252a;
-  --pdp-stat-fg: #e7eaeb;
-  --pdp-stat-fg-muted: #8b979d;
-
-  --pdp-stat-accent: #183226;
-  --pdp-stat-accent-soft: #142a20;
-  --pdp-stat-accent-fg: #6ea88a;
-  --pdp-stat-coin: #b8923e;
-  --pdp-stat-success: #3f7a5c;
-  --pdp-stat-divider: #1c252a;
-  --pdp-stat-shadow: 0 12px 30px -18px rgb(0 0 0 / 0.7);
-  --pdp-hw-shadow: 0 18px 40px -18px color-mix(in srgb, #000 70%, transparent);
-  --pdp-hw-track: rgb(0 0 0 / 0.5);
-  --pdp-hw-glow: color-mix(in srgb, #4ade80 45%, transparent);
-  --pdp-hw-shine: color-mix(in srgb, #4ade80 45%, transparent);
-  --pdp-card-hover-br: color-mix(in srgb, #8fb8c4 55%, transparent);
-  --pdp-card-hover-sh: 0 14px 32px -14px
-    color-mix(in srgb, #8fb8c4 40%, transparent);
-  --pdp-card-ring: color-mix(in srgb, #8fb8c4 50%, transparent);
 }
+
 /* ---------- APPLICATION BACKGROUND ---------- */
 .pdp-app-bg {
-  background-color: var(--pdp-bg);
-  color: var(--pdp-fg);
+  background-color: var(--background);
+  color: var(--foreground);
 }
 
 .pdp-app-bg-glow {
   background:
-    radial-gradient(50% 50% at 25% 30%, var(--pdp-glow-1), transparent 70%),
-    radial-gradient(45% 55% at 80% 70%, var(--pdp-glow-2), transparent 70%);
+    radial-gradient(
+      50% 50% at 25% 30%,
+      var(--pdp-card-glow-a),
+      transparent 70%
+    ),
+    radial-gradient(45% 55% at 80% 70%, var(--pdp-card-glow-b), transparent 70%);
 }
 
 /* ---------- SCROLLBAR ---------- */
 .pdp-scroll-thin {
   scrollbar-width: thin;
-  scrollbar-color: color-mix(in srgb, var(--pdp-fg) 20%, transparent)
+  scrollbar-color: color-mix(in srgb, var(--foreground) 20%, transparent)
     transparent;
 }
-
 .pdp-scroll-thin::-webkit-scrollbar {
   width: 8px;
   height: 8px;
@@ -208,13 +231,13 @@
   background: transparent;
 }
 .pdp-scroll-thin::-webkit-scrollbar-thumb {
-  background: color-mix(in srgb, var(--pdp-fg) 18%, transparent);
+  background: color-mix(in srgb, var(--foreground) 18%, transparent);
   border-radius: 999px;
   border: 2px solid transparent;
   background-clip: padding-box;
 }
 .pdp-scroll-thin::-webkit-scrollbar-thumb:hover {
-  background: color-mix(in srgb, var(--pdp-fg) 32%, transparent);
+  background: color-mix(in srgb, var(--foreground) 32%, transparent);
   background-clip: padding-box;
 }
 
@@ -226,7 +249,7 @@
 
 /* ---------- MOBILE OVERLAY ---------- */
 .pdp-mobile-overlay {
-  background: var(--pdp-overlay);
+  background: var(--pdp-overlay, rgba(0, 0, 0, 0.4));
   backdrop-filter: blur(2px);
 }
 

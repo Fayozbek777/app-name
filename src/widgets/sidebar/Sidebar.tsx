@@ -179,7 +179,7 @@ function NavItem({
               SMOOTH_TRANSITION,
               collapsed
                 ? "lg:ml-0 lg:max-w-0 lg:opacity-0"
-                : "ml-3 lg:max-w-[180px] lg:opacity-100",
+                : "ml-3 lg:max-w-[180px] font-bold lg:opacity-100",
             )}
           >
             {label}

@@ -71,11 +71,7 @@ export function ActiveHomeworkCard({ homework }: { homework: ActiveHomework }) {
       transition={{ duration: 0.6, ease: EASE }}
       onPointerMove={handleMove}
       onPointerLeave={handleLeave}
-      className="relative group rounded-2xl overflow-hidden
-                 p-4 sm:p-5 lg:p-6 flex flex-col justify-between
-                 text-[var(--pdp-hw-fg)]
-                 shadow-[var(--pdp-hw-shadow)]
-                 border border-white/5"
+      className="relative group rounded-2xl overflow-hidden p-4 sm:p-5 lg:p-6 flex flex-col justify-between text-[var(--pdp-hw-fg)] shadow-[var(--pdp-hw-shadow)] border border-emerald-900 dark:border-white/5"
       style={{
         backgroundImage:
           "linear-gradient(135deg, var(--pdp-hw-bg-from) 0%, var(--pdp-hw-bg-to) 100%)",
@@ -108,13 +104,13 @@ export function ActiveHomeworkCard({ homework }: { homework: ActiveHomework }) {
         className="pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
         style={{ background: spotlight }}
       />
-
       <div className="relative z-10 min-w-0">
         <span
           className="inline-flex items-center gap-1.5
-                     text-[10px] font-bold uppercase tracking-widest
-                     bg-white/10 px-2 py-0.5 rounded-full backdrop-blur-sm
-                     text-[var(--pdp-hw-fg)] border border-white/10"
+             text-[10px] font-bold uppercase tracking-widest
+             px-2 py-0.5 rounded-full backdrop-blur-sm
+             bg-[var(--pdp-hw-badge-bg)] text-[var(--pdp-hw-badge-fg)] border border-[var(--pdp-hw-badge-border)]
+             dark:bg-white/10 dark:text-[var(--pdp-hw-fg)] dark:border-white/10"
         >
           <motion.span
             aria-hidden="true"
@@ -131,13 +127,15 @@ export function ActiveHomeworkCard({ homework }: { homework: ActiveHomework }) {
               ease: "easeInOut",
             }}
           >
-            <Sparkles className="size-3 text-[var(--pdp-hw-accent)]" />
+            {/* Sparkles rangi ham light theme'da to'qroq bo'lishi uchun ozgina o'zgartirdik */}
+            <Sparkles className="size-3 text-[var(--pdp-hw-badge-fg)] dark:text-[var(--pdp-hw-accent)]" />{" "}
           </motion.span>
           UY VAZIFAM
         </span>
+
         <h3
           className="font-heading font-extrabold mt-2.5 leading-tight line-clamp-2
-                     text-[20px] sm:text-[22px] lg:text-2xl text-[var(--pdp-hw-fg)]"
+               text-[20px] sm:text-[22px] lg:text-2xl text-[var(--pdp-hw-fg)]"
         >
           {homework.title}
         </h3>

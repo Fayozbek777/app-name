@@ -115,19 +115,14 @@ export const UpcomingLessonCard = memo(function UpcomingLessonCard({
         </div>
 
         {/* CTA — тёмно-зелёная */}
-        <motion.button
+        <button
           type="button"
-          className="relative overflow-hidden group/btn w-full py-2 sm:py-2.5 rounded-lg
-                     bg-[var(--pdp-lib-accent-soft)]
-                     text-[var(--pdp-lib-accent-fg)]
-                     hover:brightness-110
-                     font-semibold text-[13px] sm:text-sm
-                     transition-[filter] cursor-pointer
-                     focus-visible:outline-2 focus-visible:outline-offset-2
-                     focus-visible:outline-[var(--pdp-lib-accent-fg)]"
+          className="w-full py-2.5 rounded-xl font-semibold transition-colors
+             bg-[var(--pdp-btn-light-bg)] text-[var(--pdp-btn-light-fg)] hover:bg-[var(--pdp-btn-light-hover)]
+             dark:bg-[var(--pdp-lib-play-bg)] dark:text-[var(--pdp-lib-play-fg)] dark:hover:bg-[var(--pdp-lib-accent-soft)]"
         >
-          <span className="relative">Darsga yozilish</span>
-        </motion.button>
+          Darsga yozilish
+        </button>
       </div>
     </motion.div>
   );
