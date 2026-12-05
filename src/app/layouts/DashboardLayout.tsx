@@ -3,6 +3,8 @@ import { Outlet, useLocation } from "react-router-dom";
 import { Toaster } from "sonner";
 import { Sidebar } from "../../widgets/sidebar/Sidebar";
 import { Header } from "../../widgets/header/Header";
+import { useSupportStore } from "../../store/supportModal/useSupportModal";
+import { SupportModal } from "../../components/support/SupportModal";
 import { useSidebarStore } from "../../store/sidebar/useSidebarStore";
 import "./styles/dashboard.css";
 
@@ -17,6 +19,8 @@ export function DashboardLayout() {
   const innerContentRef = useRef<HTMLDivElement>(null);
   const location = useLocation();
 
+  const { isSupportOpen, closeSupport } = useSupportStore();
+
   const handleCloseMobile = useCallback(() => {
     setMobileOpen(false);
   }, [setMobileOpen]);
@@ -25,7 +29,6 @@ export function DashboardLayout() {
     setMobileOpen(true);
   }, [setMobileOpen]);
 
-  // Блокировка скролла только когда открыт мобильный drawer
   useEffect(() => {
     if (!mobileOpen) return;
     const original = document.body.style.overflow;
@@ -35,7 +38,6 @@ export function DashboardLayout() {
     };
   }, [mobileOpen]);
 
-  // Esc закрывает мобильный drawer
   const handleKeyDown = useCallback(
     (e: KeyboardEvent) => {
       if (e.key === "Escape" && mobileOpen) setMobileOpen(false);
@@ -50,14 +52,11 @@ export function DashboardLayout() {
 
   return (
     <div className="pdp-app-bg relative h-dvh w-screen flex overflow-hidden">
-      {/* Статичный фон со свечением (light/dark разруливает dashboard.css).
-          В dark фон = ровно #0e1316 (--pdp-bg), свечение — бирюзовое. */}
       <div
         aria-hidden="true"
         className="pdp-app-bg-glow pointer-events-none fixed inset-0 -z-10 transform-gpu"
       />
 
-      {/* Мобильный overlay */}
       {mobileOpen && (
         <div
           onClick={handleCloseMobile}
@@ -107,6 +106,9 @@ export function DashboardLayout() {
           },
         }}
       />
+
+      {/* MODAL EKRAN MARKAZIDA OCHILADI */}
+      <SupportModal isOpen={isSupportOpen} onClose={closeSupport} />
     </div>
   );
 }

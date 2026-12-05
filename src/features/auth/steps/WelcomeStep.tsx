@@ -20,6 +20,7 @@ import { Counter } from "../../../shared/ui/Counter";
 import { LegalModal, type LegalTab } from "../../../shared/ui/LegalModal";
 import { Toaster, toast } from "../../../shared/ui/Toast";
 import { useReducedMotion } from "../../../shared/hooks/ui/useReducerMotion";
+import logo from "../../../assets/logos/logo.jpg";
 
 interface Props {
   onGetStarted: () => void;
@@ -285,7 +286,7 @@ export function WelcomeStep({ onGetStarted, onLogin }: Props) {
 
               <div className="relative flex h-10 w-10 items-center justify-center overflow-hidden rounded-[12px] border border-white/[0.12] bg-[var(--primary)] shadow-[0_1px_0_rgba(255,255,255,0.18)_inset,0_12px_30px_-14px_rgba(0,0,0,0.75)] transition-all duration-300 group-hover:scale-[1.03] group-hover:border-white/[0.20] group-hover:bg-[var(--primary-hover)]">
                 <img
-                  src="../../../../public/logos/logo.jpg"
+                  src={logo}
                   alt="PDP"
                   className="h-full w-full object-cover"
                 />

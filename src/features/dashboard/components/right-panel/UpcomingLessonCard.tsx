@@ -2,6 +2,7 @@ import { memo } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { CalendarClock, CheckCircle2 } from "lucide-react";
 import { UpcomingLesson } from "../../types/dashboard.types";
+import asd123 from "../../../../assets/images/asd123.png";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -89,9 +90,7 @@ export const UpcomingLessonCard = memo(function UpcomingLessonCard({
                          border-2 border-[var(--pdp-card-bg)] size-10 sm:size-12"
             >
               <img
-                src={`https://api.dicebear.com/7.x/avataaars/svg?seed=${encodeURIComponent(
-                  lesson.teacherName,
-                )}`}
+                src={asd123}
                 alt={`O'qituvchi: ${lesson.teacherName}`}
                 width={40}
                 height={40}

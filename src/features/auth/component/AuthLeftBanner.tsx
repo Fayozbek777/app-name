@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { gsap } from "gsap";
+import logo from "../../../assets/logos/logo.jpg";
 
 const TAGS = [
   "Frontend",
@@ -179,11 +180,7 @@ export function AuthLeftBanner() {
       <header className="stagger-item relative z-10 flex items-center justify-between gap-4">
         <div className="group flex cursor-default items-center gap-3">
           <div className="flex h-12 w-12 items-center justify-center overflow-hidden rounded-[12px] border border-white/[0.08] bg-[var(--primary)] shadow-[0_1px_0_rgba(255,255,255,0.12)_inset,0_10px_30px_-14px_rgba(0,0,0,0.6)] transition-colors duration-300 group-hover:bg-[var(--primary-hover)]">
-            <img
-              src="../../../../public/logos/logo.jpg"
-              alt="PDP"
-              className="h-full w-full object-cover"
-            />
+            <img src={logo} alt="PDP" className="h-full w-full object-cover" />
           </div>
 
           <span className="font-heading text-[15px] font-medium tracking-tight text-slate-200 transition-colors group-hover:text-white">

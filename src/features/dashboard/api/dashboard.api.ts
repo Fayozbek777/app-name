@@ -2,14 +2,14 @@ import { DashboardData } from "../types/dashboard.types";
 
 export const dashboardApi = {
   getDashboardData: async (): Promise<DashboardData> => {
-    await new Promise((r) => setTimeout(r, 50)); // Минимальная имитация сети для быстрого рендера
+    await new Promise((r) => setTimeout(r, 50));
     return {
-      name: "Azizekbek Karimov",
-      role: "Frontend - Junior - PDP Chilonzor",
+      name: "Shaxob",
+      role: "Senior Software Engineer  24+ years exp.",
       student: {
         id: "1",
-        name: "Azizekbek Karimov",
-        role: "Frontend - Junior - PDP Chilonzor",
+        name: "Shaxob",
+        role: "Senior Software Engineer  24+ years exp.",
       },
       stats: { coins: 2450, points: 12840, ratingPlace: 12, ratingDelta: 3 },
       homework: {
@@ -22,7 +22,7 @@ export const dashboardApi = {
       upcomingLesson: {
         id: "1",
         title: "React · State management",
-        teacherName: "Azizekbek Karimov",
+        teacherName: "Shaxob",
         dateText: "28-oktabr · 16:00",
       },
       groupLeaders: [

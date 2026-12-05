@@ -2,6 +2,7 @@ import { memo } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { CheckCircle2 } from "lucide-react";
 import { StudentProfile } from "../types/dashboard.types";
+import asd123 from "../../../assets/images/asd123.png";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -82,7 +83,7 @@ export const StudentWelcomeHeader = memo(function StudentWelcomeHeader({
             transition={{ type: "spring", stiffness: 300, damping: 18 }}
           >
             <img
-              src={`https://api.dicebear.com/7.x/avataaars/svg?seed=${encodeURIComponent(student.name)}`}
+              src={asd123}
               alt={`Аватар ${student.name}`}
               width={64}
               height={64}

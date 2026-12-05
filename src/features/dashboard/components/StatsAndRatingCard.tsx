@@ -1,7 +1,11 @@
 import { useEffect, useRef, type ReactNode } from "react";
 import { cn } from "../../../utils/cn";
 import { StatsData } from "../types/dashboard.types";
-import { Coins, Star, TrendingUp, Trophy } from "lucide-react";
+import { TrendingUp } from "lucide-react";
+import trophy from "../../../assets/images/kubok.png";
+import stars from "../../../assets/images/stars.png";
+import coins from "../../../assets/images/coins.png";
+
 import { motion, useReducedMotion, type Variants } from "framer-motion";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -126,12 +130,19 @@ export function StatsAndRatingCard({ stats }: { stats: StatsData }) {
                 ease: "easeInOut",
               }}
             >
-              <Coins className="size-5 sm:size-6 text-[var(--pdp-stat-coin)]" />
+              <img
+                src={coins}
+                alt="Tangalar"
+                /* O'LCHAMNI O'ZGARTIRISH: size-5 sm:size-6 */
+                className="size-10 sm:size-12 object-contain select-none pointer-events-none"
+                loading="lazy"
+                decoding="async"
+              />
             </motion.span>
             <p
               ref={coinsRef}
               className="tabular-nums font-extrabold tracking-tight text-[var(--pdp-stat-fg)]
-                         text-[22px] sm:text-[26px] lg:text-[28px] leading-none truncate max-w-full"
+               text-[22px] sm:text-[26px] lg:text-[28px] leading-none truncate max-w-full"
             >
               0
             </p>
@@ -147,13 +158,12 @@ export function StatsAndRatingCard({ stats }: { stats: StatsData }) {
             animate={{ scaleY: 1 }}
             transition={{ duration: 0.7, ease: EASE, delay: 0.3 }}
           />
-
           <div className="flex flex-col items-center gap-1 sm:gap-1.5 flex-1 min-w-0 px-2">
             <motion.span
               aria-hidden="true"
               className="inline-grid"
               animate={
-                reduce ? undefined : { scale: [1, 1.25, 1], rotate: [0, 18, 0] }
+                reduce ? undefined : { scale: [1, 1.15, 1], rotate: [0, 10, 0] }
               }
               transition={{
                 duration: 1.4,
@@ -163,12 +173,18 @@ export function StatsAndRatingCard({ stats }: { stats: StatsData }) {
                 delay: 1,
               }}
             >
-              <Star className="size-5 sm:size-6 text-[var(--pdp-stat-coin)]" />
+              <img
+                src={stars}
+                alt="Ballar"
+                className="size-10 sm:size-12 object-contain select-none pointer-events-none"
+                loading="lazy"
+                decoding="async"
+              />
             </motion.span>
             <p
               ref={pointsRef}
               className="tabular-nums font-extrabold tracking-tight text-[var(--pdp-stat-fg)]
-                         text-[22px] sm:text-[26px] lg:text-[28px] leading-none truncate max-w-full"
+               text-[22px] sm:text-[26px] lg:text-[28px] leading-none truncate max-w-full"
             >
               0
             </p>
@@ -208,8 +224,7 @@ export function StatsAndRatingCard({ stats }: { stats: StatsData }) {
             <span className="truncate">+{stats.ratingDelta} pog&apos;ona</span>
           </div>
         </div>
-
-        <div className="relative z-10 shrink-0 size-12 sm:size-14">
+        <div className="relative z-10 shrink-0 size-20 sm:size-24">
           {!reduce && (
             <motion.span
               aria-hidden="true"
@@ -219,8 +234,7 @@ export function StatsAndRatingCard({ stats }: { stats: StatsData }) {
             />
           )}
           <motion.div
-            className="relative grid place-items-center size-full rounded-2xl
-                       bg-[var(--pdp-stat-accent-soft)] text-[var(--pdp-stat-accent-fg)]"
+            className="relative grid place-items-center w-full h-full rounded-2xl"
             animate={reduce ? undefined : { rotate: [0, -8, 8, -4, 0] }}
             transition={{
               duration: 1.1,
@@ -230,7 +244,14 @@ export function StatsAndRatingCard({ stats }: { stats: StatsData }) {
               delay: 1.5,
             }}
           >
-            <Trophy className="size-6 sm:size-7" aria-hidden="true" />
+            {/* Rasm o'lchami konteynerga moslandi */}
+            <img
+              src={trophy}
+              alt=""
+              className="size-16 sm:size-20 object-contain select-none pointer-events-none drop-shadow-md"
+              loading="lazy"
+              decoding="async"
+            />
           </motion.div>
         </div>
       </StatCard>

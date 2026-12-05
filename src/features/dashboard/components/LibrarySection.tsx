@@ -4,6 +4,10 @@ import { safeArray } from "../../../utils/safe-array";
 import { LibraryItem } from "../types/dashboard.types";
 import { Play, Headphones, BookOpen } from "lucide-react";
 
+import youtube from "../../../assets/images/youtube.png";
+import books from "../../../assets/images/books.png";
+import headphones from "../../../assets/images/headphones.png";
+
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 const listVariants: Variants = {
@@ -175,7 +179,7 @@ function LibrarySectionBase({ items }: LibrarySectionProps) {
               <div className="absolute inset-0 bg-gradient-to-tr from-emerald-400/20 to-transparent opacity-0 group-hover/img:opacity-100 transition-opacity duration-500" />
 
               <img
-                src="../../../../public/images/headphones.png"
+                src={headphones}
                 alt=""
                 aria-hidden="true"
                 width={128}
@@ -225,7 +229,7 @@ function LibrarySectionBase({ items }: LibrarySectionProps) {
               >
                 <div className="absolute inset-0 bg-gradient-to-tr from-red-500/10 to-transparent opacity-0 group-hover/img:opacity-100 transition-opacity duration-500" />
                 <img
-                  src="../../../../public/images/youtube.png"
+                  src={youtube}
                   alt=""
                   className="relative z-10 size-full object-contain scale-165 drop-shadow-sm transition-transform duration-500 ease-out group-hover:scale-[1.35] group-hover:rotate-3"
                 />
@@ -273,7 +277,7 @@ function LibrarySectionBase({ items }: LibrarySectionProps) {
               >
                 <div className="absolute inset-0 bg-gradient-to-tr from-blue-500/10 to-transparent opacity-0 group-hover/img:opacity-100 transition-opacity duration-500" />
                 <img
-                  src="../../../../public/images/books.png"
+                  src={books}
                   alt=""
                   aria-hidden="true"
                   width={64}

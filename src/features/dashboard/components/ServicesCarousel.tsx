@@ -17,6 +17,8 @@ import {
 } from "framer-motion";
 import { safeArray } from "../../../utils/safe-array";
 import { ServiceItem } from "../types/dashboard.types";
+import shopImage from "../../../assets/images/keyboard.png"; // yoki boshqa rasm nomi
+
 import {
   ArrowUpRight,
   ChevronLeft,
@@ -148,14 +150,14 @@ function ServiceCard({
           <img
             src={service.image}
             alt={service.title}
-            width={64}
-            height={64}
+            width={128} // (o'zgartirildi: 64 dan 128 ga)
+            height={128} // (o'zgartirildi: 64 dan 128 ga)
             loading="lazy"
             decoding="async"
             fetchPriority="low"
-            className="w-16 h-16 sm:w-20 sm:h-20 lg:w-24 lg:h-24 object-contain opacity-80
-                       transition-transform duration-500 ease-out
-                       group-hover:scale-105 group-hover:-rotate-3 group-hover:opacity-100"
+            className="w-20 h-20 sm:w-24 sm:h-24 lg:w-28 lg:h-28 object-contain opacity-90
+             transition-transform duration-500 ease-out
+             group-hover:scale-110 group-hover:-rotate-3 group-hover:opacity-100"
           />
         </motion.div>
       ) : (
