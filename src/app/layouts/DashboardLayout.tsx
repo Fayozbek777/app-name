@@ -1,6 +1,5 @@
 import { useEffect, useCallback, useRef } from "react";
 import { Outlet, useLocation } from "react-router-dom";
-import { Toaster } from "sonner";
 import { Sidebar } from "../../widgets/sidebar/Sidebar";
 import { Header } from "../../widgets/header/Header";
 import { useSupportStore } from "../../store/supportModal/useSupportModal";
@@ -65,7 +64,7 @@ export function DashboardLayout() {
         />
       )}
 
-      <Sidebar
+      <Sidebar 
         isMobileOpen={mobileOpen}
         onCloseMobile={handleCloseMobile}
         isDesktopCollapsed={desktopCollapsed}
@@ -91,21 +90,6 @@ export function DashboardLayout() {
           </div>
         </main>
       </div>
-
-      <Toaster
-        position="top-right"
-        richColors
-        closeButton
-        toastOptions={{
-          style: {
-            borderRadius: "var(--pdp-radius, 0.75rem)",
-            border: "1px solid var(--pdp-border, #243036)",
-            background: "var(--pdp-bg-elevated, #131a1e)",
-            color: "var(--pdp-fg, #e7eaeb)",
-            fontSize: "0.95rem",
-          },
-        }}
-      />
 
       {/* MODAL EKRAN MARKAZIDA OCHILADI */}
       <SupportModal isOpen={isSupportOpen} onClose={closeSupport} />

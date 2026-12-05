@@ -11,9 +11,7 @@ import { motion, useReducedMotion, type Variants } from "framer-motion";
 import { SIDEBAR_NAV_ITEMS } from "./sidebar.config";
 import { cn } from "../../utils/cn";
 import logo from "../../assets/logos/logo.jpg";
-import supportVideo from "../../assets/videos/asd1.mp4"; // Yo'lni tekshiring
-
-import { useSupportStore } from "../../store/supportModal/useSupportModal"; // Yo'lni tekshiring
+import { useSupportStore } from "../../store/supportModal/useSupportModal";
 
 interface SidebarProps {
   isMobileOpen: boolean;
@@ -28,7 +26,7 @@ const SMOOTH_TRANSITION =
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 function AnimatedLogo({
-  src = "../../../public/logos/logo.jpg",
+  src = logo,
   alt = "",
   size = 32,
   reduce,
@@ -71,7 +69,7 @@ function AnimatedLogo({
         transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
       >
         <img
-          src={logo}
+          src={src}
           alt={alt}
           width={size}
           height={size}
@@ -209,7 +207,6 @@ export const Sidebar = memo(function Sidebar({
   const { t } = useTranslation();
   const reduce = useReducedMotion() ?? false;
 
-  // Global store dan modalni ochish funksiyasini olamiz
   const openSupport = useSupportStore((state) => state.openSupport);
 
   useEffect(() => {
@@ -344,24 +341,19 @@ export const Sidebar = memo(function Sidebar({
           </motion.nav>
         </div>
 
-        {/* PASTKI QISM - FAQAT TUGMA */}
+        {/* PASTKI QISM - TUGMA */}
         <div className="mt-4">
-          {/* Video qoplamasi (thumbnail vazifasini bajaradi) */}
           <div
             onClick={openSupport}
             className="group relative flex w-full cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-xl px-4 py-3 text-sm font-semibold transition-all duration-300
-             /* LIGHT THEME UCHUN */
-             bg-[#dcfce7] text-[#14532d] border border-[#bbf7d0] hover:bg-[#bbf7d0]
-             /* DARK THEME UCHUN (avvalgi holat) */
-             dark:bg-[#0d0d0d] dark:text-white dark:border-white/10 dark:hover:bg-[#1a1a1a] dark:hover:border-white/20
-             shadow-lg"
+                       bg-[#dcfce7] text-[#14532d] border border-[#bbf7d0] hover:bg-[#bbf7d0]
+                       dark:bg-[#0d0d0d] dark:text-white dark:border-white/10 dark:hover:bg-[#1a1a1a] dark:hover:border-white/20
+                       shadow-lg"
             title={t("sidebar.support", "Yordam kerakmi?")}
           >
-            {/* Video yoki Ikonka qismi */}
             <span className="relative grid place-items-center shrink-0">
               <MessageSquareMore className="h-5 w-5 shrink-0 relative text-[#166534] dark:text-[#22d3ee] transition-transform duration-300 ease-out group-hover:scale-110 group-hover:-rotate-6" />
             </span>
-
             <span
               className={cn(
                 "whitespace-nowrap overflow-hidden",

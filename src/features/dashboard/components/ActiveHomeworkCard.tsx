@@ -71,7 +71,7 @@ export function ActiveHomeworkCard({ homework }: { homework: ActiveHomework }) {
       transition={{ duration: 0.6, ease: EASE }}
       onPointerMove={handleMove}
       onPointerLeave={handleLeave}
-      className="relative group rounded-2xl overflow-hidden p-4 sm:p-5 lg:p-6 flex flex-col justify-between text-[var(--pdp-hw-fg)] shadow-[var(--pdp-hw-shadow)] border border-emerald-900 dark:border-white/5"
+      className="relative group rounded-3xl overflow-hidden p-4 sm:p-5 lg:p-13 flex flex-col justify-between text-[var(--pdp-hw-fg)] shadow-[var(--pdp-hw-shadow)] border border-emerald-900 dark:border-white/5"
       style={{
         backgroundImage:
           "linear-gradient(135deg, var(--pdp-hw-bg-from) 0%, var(--pdp-hw-bg-to) 100%)",
