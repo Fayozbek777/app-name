@@ -349,37 +349,28 @@ export const Sidebar = memo(function Sidebar({
           {/* Video qoplamasi (thumbnail vazifasini bajaradi) */}
           <div
             onClick={openSupport}
-            className="group relative flex w-full cursor-pointer items-center justify-center overflow-hidden rounded-xl border border-white/10 bg-[#0d0d0d] shadow-lg transition-all duration-300 hover:border-white/20"
+            className="group relative flex w-full cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-xl px-4 py-3 text-sm font-semibold transition-all duration-300
+             /* LIGHT THEME UCHUN */
+             bg-[#dcfce7] text-[#14532d] border border-[#bbf7d0] hover:bg-[#bbf7d0]
+             /* DARK THEME UCHUN (avvalgi holat) */
+             dark:bg-[#0d0d0d] dark:text-white dark:border-white/10 dark:hover:bg-[#1a1a1a] dark:hover:border-white/20
+             shadow-lg"
             title={t("sidebar.support", "Yordam kerakmi?")}
           >
-            {/* Video */}
-            <video
-              src={supportVideo}
-              autoPlay
-              loop
-              muted
-              playsInline
-              className="h-14 w-full object-cover opacity-80 transition-opacity duration-300 group-hover:opacity-100"
-            />
+            {/* Video yoki Ikonka qismi */}
+            <span className="relative grid place-items-center shrink-0">
+              <MessageSquareMore className="h-5 w-5 shrink-0 relative text-[#166534] dark:text-[#22d3ee] transition-transform duration-300 ease-out group-hover:scale-110 group-hover:-rotate-6" />
+            </span>
 
-            {/* Ustiga tushadigan qorong'i qatlam va matn */}
-            <div className="absolute inset-0 flex items-center justify-center bg-black/40 transition-colors duration-300 group-hover:bg-black/20">
-              <span className="flex items-center gap-2 text-sm font-semibold text-white">
-                <MessageSquareMore className="h-5 w-5 text-[#22d3ee]" />
-                {t("sidebar.support", "Bizga yozing")}
-              </span>
-            </div>
-
-            {/* Yaltiroq effekt (ixtiyoriy) */}
-            {!reduce && (
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-y-0 -left-1/2 w-1/2 -skew-x-12
-                   -translate-x-full group-hover:translate-x-[320%]
-                   transition-transform duration-[900ms]
-                   bg-gradient-to-r from-transparent via-white/20 to-transparent"
-              />
-            )}
+            <span
+              className={cn(
+                "whitespace-nowrap overflow-hidden",
+                SMOOTH_TRANSITION,
+                isDesktopCollapsed ? "lg:hidden" : "block",
+              )}
+            >
+              {t("sidebar.support", "Bizga yozing")}
+            </span>
           </div>
         </div>
       </aside>

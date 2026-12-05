@@ -1,5 +1,6 @@
+import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, MessageSquareMore } from "lucide-react";
+import { X, Send } from "lucide-react";
 
 interface SupportModalProps {
   isOpen: boolean;
@@ -7,6 +8,27 @@ interface SupportModalProps {
 }
 
 export function SupportModal({ isOpen, onClose }: SupportModalProps) {
+  // Form states
+  const [topic, setTopic] = useState("");
+  const [message, setMessage] = useState("");
+
+  // handleSubmit funksiyasi qo'shildi (xatolik tuzatildi)
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!topic) {
+      alert("Iltimos, mavzuni tanlang!");
+      return;
+    }
+
+    // Backendga yuborish logikasi shu yerda bo'ladi
+    console.log({ topic, message });
+
+    // Formani tozalash
+    setTopic("");
+    setMessage("");
+    onClose();
+  };
+
   return (
     <AnimatePresence>
       {isOpen && (
@@ -27,51 +49,108 @@ export function SupportModal({ isOpen, onClose }: SupportModalProps) {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 20 }}
               transition={{ type: "spring", damping: 25, stiffness: 300 }}
-              className="pointer-events-auto w-full max-w-md overflow-hidden rounded-2xl bg-[#0d0d0d] border border-white/10 shadow-2xl"
+              className="pointer-events-auto w-full max-w-lg overflow-hidden rounded-2xl bg-[#111111] border border-white/10 shadow-2xl flex flex-col"
             >
-              {/* Modal Sarlavhasi */}
-              <div className="flex items-center justify-between border-b border-white/10 px-6 py-4">
-                <div className="flex items-center gap-2 text-white">
-                  <MessageSquareMore className="size-5 text-[#22d3ee]" />
-                  <h3 className="font-bold text-lg">Qo'llab-quvvatlash</h3>
-                </div>
+              {/* Sarlavha (Header) */}
+              <div className="flex items-center justify-between px-6 py-5 border-b border-white/5">
+                <h3 className="text-lg font-bold text-white tracking-wide">
+                  Fikringizni yozing
+                </h3>
                 <button
                   onClick={onClose}
-                  className="rounded-full p-1 text-gray-400 hover:bg-white/10 hover:text-white transition-colors"
+                  type="button"
+                  className="rounded-full p-1.5 text-gray-400 hover:bg-white/10 hover:text-white transition-colors"
                 >
                   <X className="size-5" />
                 </button>
               </div>
 
-              {/* Modal Kontenti */}
-              <div className="p-6">
-                <p className="text-gray-300 mb-6">
-                  Muammo yoki savolingiz bormi? Bizga yozing, biz sizga yordam
-                  beramiz.
-                </p>
+              {/* Asosiy qism (Form) */}
+              <form
+                onSubmit={handleSubmit}
+                className="flex flex-col gap-5 px-6 py-5"
+              >
+                {/* 1. Mavzu tanlash */}
+                <div className="flex flex-col gap-2.5">
+                  <label className="text-sm font-medium text-gray-300">
+                    Nima haqida yozasiz?
+                  </label>
+                  <div className="relative">
+                    <select
+                      value={topic}
+                      onChange={(e) => setTopic(e.target.value)}
+                      className="w-full appearance-none rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-white focus:border-gray-400 focus:outline-none transition-colors cursor-pointer"
+                      required
+                    >
+                      <option
+                        value=""
+                        disabled
+                        className="bg-[#111] text-gray-400"
+                      >
+                        Birini tanlang
+                      </option>
+                      <option value="suggestion" className="bg-[#111]">
+                        Taklif
+                      </option>
+                      <option value="bug" className="bg-[#111]">
+                        Xatolik (Bug)
+                      </option>
+                      <option value="other" className="bg-[#111]">
+                        Boshqa
+                      </option>
+                    </select>
+                    {/* Select uchun maxsus strelka (dizayn uchun) */}
+                    <div className="pointer-events-none absolute inset-y-0 right-4 flex items-center">
+                      <svg
+                        className="size-4 text-gray-400"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                      >
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth="2"
+                          d="M19 9l-7 7-7-7"
+                        />
+                      </svg>
+                    </div>
+                  </div>
+                </div>
 
-                <form
-                  className="flex flex-col gap-4"
-                  onSubmit={(e) => e.preventDefault()}
-                >
-                  <input
-                    type="text"
-                    placeholder="Ismingiz"
-                    className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-white placeholder-gray-500 focus:border-[#22d3ee] focus:outline-none transition-colors"
-                  />
-                  <textarea
-                    placeholder="Xabaringizni yozing..."
-                    rows={4}
-                    className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-white placeholder-gray-500 focus:border-[#22d3ee] focus:outline-none transition-colors resize-none"
-                  />
+                {/* 2. Xabar matni */}
+                <div className="flex flex-col gap-2.5">
+                  <label className="text-sm font-medium text-gray-300">
+                    Xabaringiz
+                  </label>
+                  <div className="relative">
+                    <textarea
+                      value={message}
+                      onChange={(e) =>
+                        setMessage(e.target.value.slice(0, 1000))
+                      }
+                      placeholder="Nima bo'ldi? Yoki nima qo'shilishini xohlaysiz?"
+                      rows={5}
+                      className="w-full resize-none rounded-xl border border-white/10 bg-white/5 px-4 py-3 pb-8 text-sm text-white placeholder-gray-500 focus:border-gray-400 focus:outline-none transition-colors"
+                      required
+                    />
+                    <span className="absolute bottom-3 right-4 text-xs font-medium text-gray-500">
+                      {message.length}/1000
+                    </span>
+                  </div>
+                </div>
+
+                {/* 5. Yuborish tugmasi */}
+                <div className="mt-1 flex items-center justify-end">
                   <button
                     type="submit"
-                    className="mt-2 w-full rounded-xl bg-[#22d3ee] px-4 py-3 font-bold text-black transition-transform hover:scale-[1.02] active:scale-[0.98]"
+                    className="group flex items-center gap-2 rounded-xl bg-white/10 px-6 py-3 text-sm font-semibold text-white transition-all hover:bg-white/20 active:scale-95"
                   >
+                    <Send className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                     Yuborish
                   </button>
-                </form>
-              </div>
+                </div>
+              </form>
             </motion.div>
           </div>
         </>
